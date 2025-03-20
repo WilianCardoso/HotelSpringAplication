@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Hóspedes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>Lista de Hóspedes</h1>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="hospede : ${hospedes}">
+                    <td th:text="${hospede.idHospede}"></td>
+                    <td th:text="${hospede.nome}"></td>
+                    <td th:text="${hospede.email}"></td>
+                    <td th:text="${hospede.telefone}"></td>
+                    <td>
+                        <div class="acao">
+                            <a th:href="@{/reservas/{id}(id=${hospede.idHospede})}">
+                                <button type="button" class="edit">Ver Reservas</button>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a href="/">Voltar para Página Inicial</a>
+    </div>
+</body>
+</html>

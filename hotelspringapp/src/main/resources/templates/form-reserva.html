@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nova Reserva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>Nova Reserva</h1>
+    <div class="container">
+        <form th:action="@{/reservas/salvar}" method="post">
+            <label for="idHospede">Hóspede:</label>
+            <select id="idHospede" name="idHospede" required>
+                <option th:each="hospede : ${hospedes}" 
+                        th:value="${hospede.idHospede}" 
+                        th:text="${hospede.nome}"></option>
+            </select><br>
+
+            <label for="idHotel">Hotel:</label>
+            <select id="idHotel" name="idHotel" required>
+                <option th:each="hotel : ${hoteis}" 
+                        th:value="${hotel.idHotel}" 
+                        th:text="${hotel.nome}"></option>
+            </select><br>
+
+            <label for="dataCheckIn">Check-In:</label>
+            <input type="date" id="dataCheckIn" name="dataCheckIn" required><br>
+
+            <label for="dataCheckOut">Check-Out:</label>
+            <input type="date" id="dataCheckOut" name="dataCheckOut" required><br>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Pendente">Pendente</option>
+                <option value="Cancelada">Cancelada</option>
+            </select><br>
+
+            <button type="submit">Salvar Reserva</button>
+        </form>
+        <a href="/hospedes">Voltar para Lista de Hóspedes</a>
+    </div>
+</body>
+</html>
