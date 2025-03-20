@@ -29,7 +29,7 @@ public class HospedeService {
     public HospedeModel atualizar(Long id, HospedeModel hospedeAtualizado) {
         return hospedeRepository.findById(id).map(hospede -> {
             hospede.setNome(hospedeAtualizado.getNome());
-            hospede.setDocumento(hospedeAtualizado.getDocumento());
+            hospede.setCpf(hospedeAtualizado.getCpf());
             hospede.setTelefone(hospedeAtualizado.getTelefone());
             return hospedeRepository.save(hospede);
         }).orElseThrow(() -> new RuntimeException("Hóspede não encontrado!"));
