@@ -8,7 +8,6 @@ import com.hotelspringapp.service.HospedeService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/hospedes")
 @RequiredArgsConstructor
 public class HospedeController {
 

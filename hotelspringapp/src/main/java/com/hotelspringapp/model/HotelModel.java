@@ -9,6 +9,7 @@ public class HotelModel {
 
     @Id
     private Long id;
+
     private String nome;
     private String endereco;
     private String cidade;

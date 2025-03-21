@@ -1,5 +1,7 @@
 package com.hotelspringapp.model;
 
+import org.springframework.web.bind.annotation.RequestMapping;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -7,8 +9,8 @@ import jakarta.persistence.Id;
 
 // comentario bosta
 @Entity
+@RequestMapping("/hospede")
 public class HospedeModel {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; // Campo identificador (chave primária)
