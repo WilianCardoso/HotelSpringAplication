@@ -29,3 +29,8 @@ CREATE TABLE IF NOT EXISTS Reserva (
     FOREIGN KEY (idHospede) REFERENCES Hospede(idHospede),
     FOREIGN KEY (idHotel) REFERENCES Hotel(idHotel)
 );
+
+
+-- Falta fazer
+-- Em Hospede Trocar a coluna email pra CPF
+-- No model Hotel colocar o telefone
