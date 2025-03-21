@@ -7,6 +7,7 @@ import java.util.List;
 @Entity
 public class HotelModel {
 
+    @Id
     private Long id;
     private String nome;
     private String endereco;
