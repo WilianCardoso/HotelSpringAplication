@@ -1,17 +1,22 @@
 package com.hotelspringapp.controller;
 
-import com.hotelspringapp.service.HotelService;
-import com.hotelspringapp.model.HotelModel;
-import com.hotelspringapp.model.ReservaModel;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.hotelspringapp.model.HotelModel;
+import com.hotelspringapp.model.ReservaModel;
+import com.hotelspringapp.service.HotelService;
+
 @RestController
-@RequestMapping("/hoteis")
+@RequestMapping("/hotel")
 public class HotelController {
 
     @Autowired
@@ -30,7 +35,7 @@ public class HotelController {
     }
 
     // Adicionar uma reserva a um hotel
-    @PostMapping("/{id}/reservas")
+    @PostMapping("/{id}/reserva")
     public HotelModel adicionarReservaAoHotel(@PathVariable Long id, @RequestBody ReservaModel reserva) {
         return hotelService.adicionarReservaAoHotel(id, reserva);
     }
