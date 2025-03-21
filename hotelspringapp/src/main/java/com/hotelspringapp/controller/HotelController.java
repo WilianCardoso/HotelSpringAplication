@@ -1,6 +1,5 @@
 package com.hotelspringapp.controller;
 
-import com.hotelspringapp.repository.HotelRepository;
 import com.hotelspringapp.service.HotelService;
 import com.hotelspringapp.model.HotelModel;
 import com.hotelspringapp.model.ReservaModel;
