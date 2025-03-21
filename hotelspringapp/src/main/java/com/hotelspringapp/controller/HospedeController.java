@@ -3,7 +3,6 @@ package com.hotelspringapp.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import com.hotelspringapp.model.HospedeModel;
 import com.hotelspringapp.service.HospedeService;
 import java.util.List;
