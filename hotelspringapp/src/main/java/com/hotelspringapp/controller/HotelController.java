@@ -16,7 +16,7 @@ import com.hotelspringapp.model.ReservaModel;
 import com.hotelspringapp.service.HotelService;
 
 @RestController
-@RequestMapping("/hotel.html")
+@RequestMapping("/hotel")
 public class HotelController {
 
     @Autowired
