@@ -3,23 +3,16 @@ package com.hotelspringapp.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.Resource;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
 import com.hotelspringapp.exception.RecursoNaoEncontradoException;
 import com.hotelspringapp.model.HotelModel;
 import com.hotelspringapp.model.ReservaModel;
 import com.hotelspringapp.service.HotelService;
 
-@RestController
+@Controller
 @RequestMapping("/hotel")
 public class HotelController {
 
@@ -28,24 +21,27 @@ public class HotelController {
 
     // Listar todos os hotéis
     @GetMapping
-    public List<HotelModel> listarHoteis() {
-        return hotelService.listarHoteis();
+    public String listarHoteis(Model model) {
+        List<HotelModel> hoteis = hotelService.listarHoteis();
+        model.addAttribute("hoteis", hoteis);
+        return "hotel/lista"; // Nome do template (hotel/lista.html)
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<HotelModel> buscarHotelPorId(@PathVariable Long id) {
+    public String buscarHotelPorId(@PathVariable Long id, Model model) {
         try {
             HotelModel hotel = hotelService.buscarHotelPorId(id);
-            return ResponseEntity.ok(hotel); // Retorna 200 OK com o hotel encontrado
+            model.addAttribute("hotel", hotel);
+            return "hotel/detalhes"; // Nome do template (hotel/detalhes.html)
         } catch (RecursoNaoEncontradoException e) {
-            return ResponseEntity.notFound().build(); // Retorna 404 caso o hotel não seja encontrado
+            return "erro"; // Nome do template de erro
         }
     }
 
     // Adicionar uma reserva a um hotel
     @PostMapping("/{id}/reserva")
-    public HotelModel adicionarReservaAoHotel(@PathVariable Long id, @RequestBody ReservaModel reserva) {
-        return hotelService.adicionarReservaAoHotel(id, reserva);
+    public String adicionarReservaAoHotel(@PathVariable Long id, @RequestBody ReservaModel reserva) {
+        hotelService.adicionarReservaAoHotel(id, reserva);
+        return "redirect:/hotel/" + id; // Redireciona para a página de detalhes do hotel
     }
-
 }

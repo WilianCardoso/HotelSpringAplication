@@ -1,10 +1,8 @@
 package com.hotelspringapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.Resource;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import com.hotelspringapp.exception.RecursoNaoEncontradoException;
@@ -13,7 +11,7 @@ import com.hotelspringapp.service.ReservaService;
 
 import java.util.List;
 
-@RestController
+@Controller
 @RequestMapping("/reserva")
 public class ReservaController {
 
@@ -22,43 +20,51 @@ public class ReservaController {
 
     // Listar todas as reservas
     @GetMapping
-    public List<ReservaModel> listarReservas() {
-        return reservaService.listarReservas();
+    public String listarReservas(Model model) {
+        List<ReservaModel> reservas = reservaService.listarReservas();
+        model.addAttribute("reservas", reservas);
+        return "reserva/lista"; // Nome do template (reserva/lista.html)
     }
 
-   @GetMapping("/{id}")
-public ResponseEntity<ReservaModel> buscarReservaPorId(@PathVariable Long id) {
-    try {
-        ReservaModel reserva = reservaService.buscarReservaPorId(id);
-        return ResponseEntity.ok(reserva); // Retorna 200 OK com a reserva encontrada
-    } catch (RecursoNaoEncontradoException e) {
-        return ResponseEntity.notFound().build(); // Retorna 404 caso a reserva não seja encontrada
+    @GetMapping("/{id}")
+    public String buscarReservaPorId(@PathVariable Long id, Model model) {
+        try {
+            ReservaModel reserva = reservaService.buscarReservaPorId(id);
+            model.addAttribute("reserva", reserva);
+            return "reserva/detalhes"; // Nome do template (reserva/detalhes.html)
+        } catch (RecursoNaoEncontradoException e) {
+            return "erro"; // Nome do template de erro
+        }
     }
-}
 
     // Criar uma nova reserva
     @PostMapping
-    public ReservaModel criarReserva(@RequestBody ReservaModel reserva) {
-        return reservaService.criarReserva(reserva);
+    public String criarReserva(@RequestBody ReservaModel reserva) {
+        reservaService.criarReserva(reserva);
+        return "redirect:/reserva"; // Redireciona para a lista de reservas
     }
 
     // Atualizar uma reserva existente
     @PutMapping("/{id}")
-    public ReservaModel atualizarReserva(@PathVariable Long id, @RequestBody ReservaModel reservaAtualizada) {
-        return reservaService.atualizarReserva(id, reservaAtualizada);
+    public String atualizarReserva(@PathVariable Long id, @RequestBody ReservaModel reservaAtualizada) {
+        reservaService.atualizarReserva(id, reservaAtualizada);
+        return "redirect:/reserva/" + id; // Redireciona para os detalhes da reserva
     }
 
     // Excluir uma reserva
     @DeleteMapping("/{id}")
-    public void excluirReserva(@PathVariable Long id) {
+    public String excluirReserva(@PathVariable Long id) {
         reservaService.excluirReserva(id);
+        return "redirect:/reserva"; // Redireciona para a lista de reservas
     }
 
+    // Listar reservas por hóspede e hotel
     @GetMapping("/hospede/{hospedeId}/hotel/{hotelId}")
-    public List<ReservaModel> listarReservasPorHospedeEHotel(
+    public String listarReservasPorHospedeEHotel(
             @PathVariable Long hospedeId,
-            @PathVariable Long hotelId) {
-        return reservaService.listarReservasPorHospedeEHotel(hospedeId, hotelId);
+            @PathVariable Long hotelId, Model model) {
+        List<ReservaModel> reservas = reservaService.listarReservasPorHospedeEHotel(hospedeId, hotelId);
+        model.addAttribute("reservas", reservas);
+        return "reserva/lista"; // Nome do template (reserva/lista.html)
     }
-
 }
