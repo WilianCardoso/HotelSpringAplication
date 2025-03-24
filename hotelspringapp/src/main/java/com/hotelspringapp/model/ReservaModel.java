@@ -1,7 +1,13 @@
 package com.hotelspringapp.model;
 
-import jakarta.persistence.*;
 import java.time.LocalDate;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class ReservaModel {
@@ -14,16 +20,22 @@ public class ReservaModel {
     private LocalDate dataCheckOut;
 
     @ManyToOne
-    @JoinColumn(name = "hotel_id")
+    @JoinColumn(name = "hotel_id", nullable = false)
     private HotelModel hotel;
+
+    @ManyToOne
+    @JoinColumn(name = "hospede_id", nullable = false)
+    private HospedeModel hospede;
 
     // Construtores
     public ReservaModel() {
     }
 
-    public ReservaModel(LocalDate dataCheckIn, LocalDate dataCheckOut) {
+    public ReservaModel(LocalDate dataCheckIn, LocalDate dataCheckOut, HotelModel hotel, HospedeModel hospede) {
         this.dataCheckIn = dataCheckIn;
         this.dataCheckOut = dataCheckOut;
+        this.hotel = hotel;
+        this.hospede = hospede;
     }
 
     // Getters e Setters
@@ -57,5 +69,13 @@ public class ReservaModel {
 
     public void setHotel(HotelModel hotel) {
         this.hotel = hotel;
+    }
+
+    public HospedeModel getHospede() {
+        return hospede;
+    }
+
+    public void setHospede(HospedeModel hospede) {
+        this.hospede = hospede;
     }
 }

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.hotelspringapp.exception.RecursoNaoEncontradoException;
 import com.hotelspringapp.model.HospedeModel;
 import com.hotelspringapp.service.HospedeService;
 
@@ -31,9 +32,12 @@ public class HospedeController {
 
     @GetMapping("/{id}")
     public ResponseEntity<HospedeModel> buscarPorId(@PathVariable Long id) {
-        return hospedeService.buscarPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        try {
+            HospedeModel hospede = hospedeService.buscarPorId(id);
+            return ResponseEntity.ok(hospede);
+        } catch (RecursoNaoEncontradoException e) {
+            return ResponseEntity.notFound().build(); // Retorna 404 caso o hóspede não seja encontrado
+        }
     }
 
     @PostMapping

@@ -1,23 +1,27 @@
 package com.hotelspringapp.model;
 
-import org.springframework.web.bind.annotation.RequestMapping;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
-// comentario bosta
 @Entity
-@RequestMapping("/hospede")
 public class HospedeModel {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Campo identificador (chave primária)
+    private Long id;
 
     private String nome;
     private String cpf;
     private String telefone;
+
+    @OneToMany(mappedBy = "hospede", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ReservaModel> reservas;
 
     // Construtores
     public HospedeModel() {
@@ -60,5 +64,13 @@ public class HospedeModel {
 
     public void setTelefone(String telefone) {
         this.telefone = telefone;
+    }
+
+    public List<ReservaModel> getReservas() {
+        return reservas;
+    }
+
+    public void setReservas(List<ReservaModel> reservas) {
+        this.reservas = reservas;
     }
 }

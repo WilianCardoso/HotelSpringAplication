@@ -1,48 +1,52 @@
 package com.hotelspringapp.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import com.hotelspringapp.exception.RecursoNaoEncontradoException;
 import com.hotelspringapp.model.ReservaModel;
 import com.hotelspringapp.repository.ReservaRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class ReservaService {
 
-    @Autowired
-    private ReservaRepository reservaRepository;
+    private final ReservaRepository reservaRepository;
 
-    // Listar todas as reservas
     public List<ReservaModel> listarReservas() {
         return reservaRepository.findAll();
     }
 
-    // Buscar uma reserva por ID
-    public Optional<ReservaModel> buscarReservaPorId(Long id) {
-        return reservaRepository.findById(id);
+    public ReservaModel buscarReservaPorId(Long id) {
+        return reservaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Reserva não encontrada com ID: " + id));
     }
 
-    // Criar uma nova reserva
+    @Transactional
     public ReservaModel criarReserva(ReservaModel reserva) {
         return reservaRepository.save(reserva);
     }
 
-    // Atualizar uma reserva existente
+    @Transactional
     public ReservaModel atualizarReserva(Long id, ReservaModel reservaAtualizada) {
-        return reservaRepository.findById(id)
-                .map(reserva -> {
-                    reserva.setDataCheckIn(reservaAtualizada.getDataCheckIn());
-                    reserva.setDataCheckOut(reservaAtualizada.getDataCheckOut());
-                    reserva.setHotel(reservaAtualizada.getHotel());
-                    return reservaRepository.save(reserva);
-                })
-                .orElseThrow(() -> new RuntimeException("Reserva não encontrada com o ID: " + id));
+        ReservaModel reserva = buscarReservaPorId(id);
+        reserva.setDataCheckIn(reservaAtualizada.getDataCheckIn());
+        reserva.setDataCheckOut(reservaAtualizada.getDataCheckOut());
+        reserva.setHotel(reservaAtualizada.getHotel());
+        return reservaRepository.save(reserva);
     }
 
-    // Excluir uma reserva
+    @Transactional
     public void excluirReserva(Long id) {
+        if (!reservaRepository.existsById(id)) {
+            throw new RecursoNaoEncontradoException("Reserva não encontrada com ID: " + id);
+        }
         reservaRepository.deleteById(id);
+    }
+
+    public List<ReservaModel> listarReservasPorHospedeEHotel(Long hospedeId, Long hotelId) {
+        return reservaRepository.findByHospedeIdAndHotelId(hospedeId, hotelId);
     }
 }

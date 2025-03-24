@@ -1,12 +1,14 @@
 package com.hotelspringapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import com.hotelspringapp.exception.RecursoNaoEncontradoException;
 import com.hotelspringapp.model.ReservaModel;
 import com.hotelspringapp.service.ReservaService;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/reserva")
@@ -21,11 +23,15 @@ public class ReservaController {
         return reservaService.listarReservas();
     }
 
-    // Buscar uma reserva por ID
-    @GetMapping("/{id}")
-    public Optional<ReservaModel> buscarReservaPorId(@PathVariable Long id) {
-        return reservaService.buscarReservaPorId(id);
+   @GetMapping("/{id}")
+public ResponseEntity<ReservaModel> buscarReservaPorId(@PathVariable Long id) {
+    try {
+        ReservaModel reserva = reservaService.buscarReservaPorId(id);
+        return ResponseEntity.ok(reserva); // Retorna 200 OK com a reserva encontrada
+    } catch (RecursoNaoEncontradoException e) {
+        return ResponseEntity.notFound().build(); // Retorna 404 caso a reserva não seja encontrada
     }
+}
 
     // Criar uma nova reserva
     @PostMapping
@@ -43,5 +49,12 @@ public class ReservaController {
     @DeleteMapping("/{id}")
     public void excluirReserva(@PathVariable Long id) {
         reservaService.excluirReserva(id);
+    }
+
+    @GetMapping("/hospede/{hospedeId}/hotel/{hotelId}")
+    public List<ReservaModel> listarReservasPorHospedeEHotel(
+            @PathVariable Long hospedeId,
+            @PathVariable Long hotelId) {
+        return reservaService.listarReservasPorHospedeEHotel(hospedeId, hotelId);
     }
 }

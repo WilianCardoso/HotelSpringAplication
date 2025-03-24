@@ -1,40 +1,34 @@
 package com.hotelspringapp.service;
 
-import com.hotelspringapp.repository.HotelRepository;
+import com.hotelspringapp.exception.RecursoNaoEncontradoException;
 import com.hotelspringapp.model.HotelModel;
 import com.hotelspringapp.model.ReservaModel;
-
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hotelspringapp.repository.HotelRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class HotelService {
 
-    @Autowired
-    private HotelRepository hotelRepository;
+    private final HotelRepository hotelRepository;
 
-    // Listar todos os hotéis
     public List<HotelModel> listarHoteis() {
         return hotelRepository.findAll();
     }
 
-    // Buscar um hotel por ID
-    public Optional<HotelModel> buscarHotelPorId(Long id) {
-        return hotelRepository.findById(id);
+    public HotelModel buscarHotelPorId(Long id) {
+        return hotelRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Hotel não encontrado com ID: " + id));
     }
 
-    // Adicionar uma reserva a um hotel
+    @Transactional
     public HotelModel adicionarReservaAoHotel(Long id, ReservaModel reserva) {
-        Optional<HotelModel> hotelOptional = hotelRepository.findById(id);
-        if (hotelOptional.isPresent()) {
-            HotelModel hotel = hotelOptional.get();
-            hotel.adicionarReserva(reserva);
-            return hotelRepository.save(hotel);
-        } else {
-            throw new RuntimeException("Hotel não encontrado com o ID: " + id);
-        }
+        HotelModel hotel = buscarHotelPorId(id);
+        hotel.adicionarReserva(reserva);
+        return hotelRepository.save(hotel);
     }
 }

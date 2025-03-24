@@ -1,13 +1,20 @@
 package com.hotelspringapp.model;
 
-import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class HotelModel {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
@@ -68,7 +75,6 @@ public class HotelModel {
         this.reservas = reservas;
     }
 
-    // Métodos para adicionar/remover reservas
     public void adicionarReserva(ReservaModel reserva) {
         reservas.add(reserva);
         reserva.setHotel(this);

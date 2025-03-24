@@ -1,9 +1,11 @@
 package com.hotelspringapp.service;
 
-import org.springframework.stereotype.Service;
+import com.hotelspringapp.exception.RecursoNaoEncontradoException;
 import com.hotelspringapp.model.HospedeModel;
-import lombok.RequiredArgsConstructor;
 import com.hotelspringapp.repository.HospedeRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,24 +20,30 @@ public class HospedeService {
         return hospedeRepository.findAll();
     }
 
-    public Optional<HospedeModel> buscarPorId(Long id) {
-        return hospedeRepository.findById(id);
+    public HospedeModel buscarPorId(Long id) {
+        return hospedeRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Hóspede não encontrado com ID: " + id));
     }
 
+    @Transactional
     public HospedeModel salvar(HospedeModel hospede) {
         return hospedeRepository.save(hospede);
     }
 
+    @Transactional
     public HospedeModel atualizar(Long id, HospedeModel hospedeAtualizado) {
-        return hospedeRepository.findById(id).map(hospede -> {
-            hospede.setNome(hospedeAtualizado.getNome());
-            hospede.setCpf(hospedeAtualizado.getCpf());
-            hospede.setTelefone(hospedeAtualizado.getTelefone());
-            return hospedeRepository.save(hospede);
-        }).orElseThrow(() -> new RuntimeException("Hóspede não encontrado!"));
+        HospedeModel hospede = buscarPorId(id);
+        hospede.setNome(hospedeAtualizado.getNome());
+        hospede.setCpf(hospedeAtualizado.getCpf());
+        hospede.setTelefone(hospedeAtualizado.getTelefone());
+        return hospedeRepository.save(hospede);
     }
 
+    @Transactional
     public void deletar(Long id) {
+        if (!hospedeRepository.existsById(id)) {
+            throw new RecursoNaoEncontradoException("Hóspede não encontrado com ID: " + id);
+        }
         hospedeRepository.deleteById(id);
     }
 }
