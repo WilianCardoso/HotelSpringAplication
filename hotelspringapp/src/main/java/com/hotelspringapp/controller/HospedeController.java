@@ -18,7 +18,7 @@ import com.hotelspringapp.service.HospedeService;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/hospede")
+@RequestMapping("/hospede.html")
 @RequiredArgsConstructor
 public class HospedeController {
 

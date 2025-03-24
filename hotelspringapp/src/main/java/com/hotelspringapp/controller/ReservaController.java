@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/reserva")
+@RequestMapping("/reserva.html")
 public class ReservaController {
 
     @Autowired

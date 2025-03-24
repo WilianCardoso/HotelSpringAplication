@@ -1,11 +1,49 @@
-button {
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
+body {
+    background-color: #333;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
 }
 
-button:hover {
-    background-color: #45a049;
+#main-container {
+    padding: 20px;
+}
+
+#title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.container {
+    background: #444;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    margin: 0 auto;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+}
+
+#menu-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.menu-item {
+    margin: 10px 0;
+}
+
+.menu-link {
+    display: block;
+    background: #800080;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.menu-link:hover {
+    background: #a020f0;
 }

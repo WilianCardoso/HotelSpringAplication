@@ -5,8 +5,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Lista de Hóspedes</h1>
-    <div class="container">
+    <div class="container" id="hospede-container">
+        <h1>Lista de Hóspedes</h1>
         <table>
             <thead>
                 <tr>
@@ -24,16 +24,12 @@
                     <td th:text="${hospede.email}"></td>
                     <td th:text="${hospede.telefone}"></td>
                     <td>
-                        <div class="acao">
-                            <a th:href="@{/reservas/{id}(id=${hospede.idHospede})}">
-                                <button type="button" class="edit">Ver Reservas</button>
-                            </a>
-                        </div>
+                        <a th:href="@{/reservas/{id}(id=${hospede.idHospede})}" class="button">Ver Reservas</a>
                     </td>
                 </tr>
             </tbody>
         </table>
-        <a href="/">Voltar para Página Inicial</a>
+        <a href="/hotelspringapp/src/main/resources/templates/index.html" class="menu-link">Voltar para Página Inicial</a>
     </div>
 </body>
 </html>
