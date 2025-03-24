@@ -3,6 +3,9 @@ package com.hotelspringapp.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -43,5 +46,13 @@ public class HotelController {
     @PostMapping("/{id}/reserva")
     public HotelModel adicionarReservaAoHotel(@PathVariable Long id, @RequestBody ReservaModel reserva) {
         return hotelService.adicionarReservaAoHotel(id, reserva);
+    }
+
+    @GetMapping("/css/style.css")
+    public ResponseEntity<Resource> serveCss() {
+        Resource css = new ClassPathResource("static/css/style.css");
+        return ResponseEntity.ok()
+               .contentType(MediaType.valueOf("text/css"))
+               .body(css);
     }
 }

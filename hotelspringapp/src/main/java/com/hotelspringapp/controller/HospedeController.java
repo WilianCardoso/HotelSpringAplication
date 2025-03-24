@@ -2,6 +2,9 @@ package com.hotelspringapp.controller;
 
 import java.util.List;
 
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -59,5 +62,13 @@ public class HospedeController {
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         hospedeService.deletar(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/css/style.css")
+    public ResponseEntity<Resource> serveCss() {
+        Resource css = new ClassPathResource("static/css/style.css");
+        return ResponseEntity.ok()
+               .contentType(MediaType.valueOf("text/css"))
+               .body(css);
     }
 }

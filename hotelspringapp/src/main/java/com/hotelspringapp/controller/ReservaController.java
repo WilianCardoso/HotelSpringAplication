@@ -1,6 +1,9 @@
 package com.hotelspringapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -56,5 +59,13 @@ public ResponseEntity<ReservaModel> buscarReservaPorId(@PathVariable Long id) {
             @PathVariable Long hospedeId,
             @PathVariable Long hotelId) {
         return reservaService.listarReservasPorHospedeEHotel(hospedeId, hotelId);
+    }
+
+    @GetMapping("/css/style.css")
+    public ResponseEntity<Resource> serveCss() {
+        Resource css = new ClassPathResource("static/css/style.css");
+        return ResponseEntity.ok()
+               .contentType(MediaType.valueOf("text/css"))
+               .body(css);
     }
 }
