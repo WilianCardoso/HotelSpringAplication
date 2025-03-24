@@ -61,11 +61,4 @@ public ResponseEntity<ReservaModel> buscarReservaPorId(@PathVariable Long id) {
         return reservaService.listarReservasPorHospedeEHotel(hospedeId, hotelId);
     }
 
-    @GetMapping("/css/style.css")
-    public ResponseEntity<Resource> serveCss() {
-        Resource css = new ClassPathResource("static/css/style.css");
-        return ResponseEntity.ok()
-               .contentType(MediaType.valueOf("text/css"))
-               .body(css);
-    }
 }

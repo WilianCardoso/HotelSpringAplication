@@ -48,11 +48,4 @@ public class HotelController {
         return hotelService.adicionarReservaAoHotel(id, reserva);
     }
 
-    @GetMapping("/css/style.css")
-    public ResponseEntity<Resource> serveCss() {
-        Resource css = new ClassPathResource("static/css/style.css");
-        return ResponseEntity.ok()
-               .contentType(MediaType.valueOf("text/css"))
-               .body(css);
-    }
 }
