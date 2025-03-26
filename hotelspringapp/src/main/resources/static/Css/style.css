@@ -18,10 +18,31 @@ body {
 
 .container {
     background: #444;
+    padding: 30px;
+    border-radius: 10px;
+    width: 800px;
+    margin: 0 auto;
+    margin-top: 50px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+}
+
+.menu-container {
+    background: #444;
     padding: 20px;
     border-radius: 10px;
     width: 300px;
     margin: 0 auto;
+    margin-top: 50px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+}
+
+.reserva-container{
+    background: #444;
+    padding: 30px;
+    border-radius: 10px;
+    width: 800px;
+    margin: 0 auto;
+    margin-top: 50px;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
 }
 
@@ -45,7 +66,7 @@ body {
 }
 
 .menu-link:hover {
-    background: #a020f0;
+    background: #a100a1;
 }
 
 table {
@@ -80,5 +101,32 @@ tr:hover {
 }
 
 .button:hover {
-    background: #a020f0;
+    background: #a100a1;
+}
+
+.action-links{
+    display: block;
+    gap: 5px;
+    padding: 10px;
+    justify-content: end;
+    align-items: end;
+}
+
+.button-center{
+    display: inline-flex;
+    padding: 10px;
+    justify-content: start;
+    align-items: start;
+}
+
+input, select{
+    display: block;
+    background-color: #333;
+    color: white;
+    border-radius: 2px;
+    border: black;
+}
+
+.organization-form{
+    display: flex;
 }

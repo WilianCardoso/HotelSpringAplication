@@ -49,14 +49,12 @@
         </table>
 
         <!-- Links condicionais -->
+        <div class="button-center">
+            <a th:href="@{/reserva/nova}" class="button menu-link">Nova Reserva</a>
+        </div>
         <div class="action-links">
-            <div th:if="${modoLista != null and modoLista}">
-                <a th:href="@{/reserva/nova}" class="button menu-link">Nova Reserva</a>
-            </div>
-            <div th:if="${modoHospedeHotel != null and modoHospedeHotel}">
-                <a th:href="@{/hospede}" class="button menu-link">Voltar para Lista de Hóspedes</a>
-            </div>
             <a th:href="@{/index}" class="button menu-link">Voltar para Página Inicial</a>
+            <a th:href="@{/hospede}" class="button menu-link">Voltar para Lista de Hóspedes</a>
         </div>
     </div>
     <a th:href="@{/reserva}" class="button menu-link">Voltar para Lista de Reservas</a>
