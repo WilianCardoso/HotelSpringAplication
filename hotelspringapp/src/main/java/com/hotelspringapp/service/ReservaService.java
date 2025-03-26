@@ -47,6 +47,6 @@ public class ReservaService {
     }
 
     public List<ReservaModel> listarReservasPorHospedeEHotel(Long hospedeId, Long hotelId) {
-        return reservaRepository.findByHospedeIdAndHotelId(hospedeId, hotelId);
+        return reservaRepository.findByHospedeAndHotel(hospedeId, hotelId);
     }
 }

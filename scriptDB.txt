@@ -21,10 +21,10 @@ CREATE TABLE IF NOT EXISTS Hotel (
 -- Tabela Reserva
 CREATE TABLE IF NOT EXISTS Reserva (
     idReserva INT AUTO_INCREMENT PRIMARY KEY,
-    idHospede INT NOT NULL,
-    idHotel INT NOT NULL,
     dataCheckIn DATE NOT NULL,
     dataCheckOut DATE NOT NULL,
+    idHospede INT NOT NULL,
+    idHotel INT NOT NULL,
     status ENUM('Confirmada', 'Cancelada', 'Pendente') DEFAULT 'Pendente',
     FOREIGN KEY (idHospede) REFERENCES Hospede(idHospede),
     FOREIGN KEY (idHotel) REFERENCES Hotel(idHotel)
