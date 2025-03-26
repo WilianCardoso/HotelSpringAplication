@@ -7,7 +7,7 @@
 <body>
     <div class="container" id="reserva-container">
         <h1>Nova Reserva</h1>
-        <form th:action="@{/reservas/salvar}" method="post">
+        <form th:action="@{/reserva}" method="post">
             <label for="idHospede">Hóspede:</label>
             <select id="idHospede" name="idHospede" required>
                 <option th:each="hospede : ${hospedes}" 
@@ -37,7 +37,7 @@
 
             <button type="submit" class="button">Salvar Reserva</button>
         </form>
-        <a href="/hotelspringapp/src/main/resources/templates/index.html" class="menu-link">Voltar para Página Inicial</a>
+        <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
 </body>
 </html>

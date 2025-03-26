@@ -18,7 +18,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="reserva : ${reservas}">
+                <tr th:each="reserva : ${reserva}">
                     <td th:text="${reserva.idReserva}"></td>
                     <td th:text="${reserva.dataCheckIn}"></td>
                     <td th:text="${reserva.dataCheckOut}"></td>
@@ -26,7 +26,7 @@
                 </tr>
             </tbody>
         </table>
-        <a href="/hotelspringapp/src/main/resources/templates/hospede.html">Voltar para Lista de Hóspedes</a>
+        <a th:href="@{/hospede}">Voltar para Lista de Hóspedes</a>
     </div>
 </body>
 </html>
