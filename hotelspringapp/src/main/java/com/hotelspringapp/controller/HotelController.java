@@ -24,7 +24,7 @@ public class HotelController {
     public String listarHoteis(Model model) {
         List<HotelModel> hoteis = hotelService.listarHoteis();
         model.addAttribute("hoteis", hoteis);
-        return "hotel/lista"; // Nome do template (hotel/lista.html)
+        return "hotel"; // Nome do template (hotel.html)
     }
 
     @GetMapping("/{id}")
@@ -32,7 +32,7 @@ public class HotelController {
         try {
             HotelModel hotel = hotelService.buscarHotelPorId(id);
             model.addAttribute("hotel", hotel);
-            return "hotel/detalhes"; // Nome do template (hotel/detalhes.html)
+            return "hotel"; // Nome do template (hotel.html)
         } catch (RecursoNaoEncontradoException e) {
             return "erro"; // Nome do template de erro
         }
