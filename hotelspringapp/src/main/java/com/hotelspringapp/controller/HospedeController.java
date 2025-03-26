@@ -46,8 +46,6 @@ public class HospedeController {
         }
     }
 
-
-
     @PostMapping
     public String criar(@ModelAttribute HospedeModel hospede) {
         hospedeService.salvar(hospede);

@@ -3,9 +3,9 @@ USE hoteldb;
 
 -- Tabela Hóspede
 CREATE TABLE IF NOT EXISTS Hospede (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    idHospede INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    cpf VARCHAR(11) NOT NULL UNIQUE,  -- Alterado de email para cpf
+	cpf VARCHAR(11) NOT NULL UNIQUE,
     telefone VARCHAR(15)
 );
 
@@ -15,20 +15,17 @@ CREATE TABLE IF NOT EXISTS Hotel (
     nome VARCHAR(100) NOT NULL,
     endereco VARCHAR(200) NOT NULL,
     cidade VARCHAR(100) NOT NULL,
-    telefone VARCHAR(15)  -- Incluído telefone
+    telefone VARCHAR(15)
 );
 
 -- Tabela Reserva
 CREATE TABLE IF NOT EXISTS Reserva (
     idReserva INT AUTO_INCREMENT PRIMARY KEY,
-    id INT NOT NULL,
+    idHospede INT NOT NULL,
     idHotel INT NOT NULL,
     dataCheckIn DATE NOT NULL,
     dataCheckOut DATE NOT NULL,
     status ENUM('Confirmada', 'Cancelada', 'Pendente') DEFAULT 'Pendente',
-    FOREIGN KEY (id) REFERENCES Hospede(id),
+    FOREIGN KEY (idHospede) REFERENCES Hospede(idHospede),
     FOREIGN KEY (idHotel) REFERENCES Hotel(idHotel)
 );
--- Falta fazer
--- Em Hospede Trocar a coluna email pra CPF
--- No model Hotel colocar o telefone
