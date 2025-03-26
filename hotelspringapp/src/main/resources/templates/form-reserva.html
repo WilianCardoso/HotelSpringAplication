@@ -5,38 +5,48 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <div class="container" id="reserva-container">
+    <div class="reserva-container" id="reserva-container">
         <h1>Nova Reserva</h1>
         <form th:action="@{/reserva}" method="post">
-            <label for="idHospede">Hóspede:</label>
-            <select id="idHospede" name="idHospede" required>
-                <option th:each="hospede : ${hospedes}" 
-                        th:value="${hospede.idHospede}" 
-                        th:text="${hospede.nome}"></option>
-            </select>
-
-            <label for="idHotel">Hotel:</label>
-            <select id="idHotel" name="idHotel" required>
+            <div class="organization-form">
+                <label for="idHospede">Hóspede:</label>
+                <select id="idHospede" name="idHospede" required>
+                    <option th:each="hospede : ${hospedes}" 
+                            th:value="${hospede.idHospede}" 
+                            th:text="${hospede.nome}"></option>
+                </select>
+            </div>
+            
+            <div class="organization-form">
+                <label for="idHotel">Hotel:</label>
+                <select id="idHotel" name="idHotel" required>
                 <option th:each="hotel : ${hoteis}" 
                         th:value="${hotel.idHotel}" 
                         th:text="${hotel.nome}"></option>
-            </select>
-
-            <label for="dataCheckIn">Check-In:</label>
-            <input type="date" id="dataCheckIn" name="dataCheckIn" required>
-
-            <label for="dataCheckOut">Check-Out:</label>
-            <input type="date" id="dataCheckOut" name="dataCheckOut" required>
-
-            <label for="status">Status:</label>
-            <select id="status" name="status" required>
-                <option value="Confirmada">Confirmada</option>
-                <option value="Pendente">Pendente</option>
-                <option value="Cancelada">Cancelada</option>
-            </select>
-
-            <button type="submit" class="button">Salvar Reserva</button>
+                </select>
+            </div>
+            
+            <div class="organization-form">
+                <label for="dataCheckIn">Check-In:</label>
+                <input type="date" id="dataCheckIn" name="dataCheckIn" required>
+            </div>
+            
+            <div class="organization-form">
+                <label for="dataCheckOut">Check-Out:</label>
+                <input type="date" id="dataCheckOut" name="dataCheckOut" required>
+            </div>
+            
+            <div class="organization-form">
+                <label for="status">Status:</label>
+                <select id="status" name="status" required>
+                    <option value="Confirmada">Confirmada</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+            </div>
+            
         </form>
+        <button type="submit" class="button">Salvar Reserva</button>
         <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
 </body>
