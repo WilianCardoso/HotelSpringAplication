@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,12 +13,13 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "hotel")
+@Table(name = "Hotel")
 public class HotelModel {
 
     @Id
+     @Column(name = "idHotel")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long idHotel;
 
     private String nome;
     private String endereco;
@@ -37,12 +39,12 @@ public class HotelModel {
     }
 
     // Getters e Setters
-    public Long getId() {
-        return id;
+    public Long getIdHotel() {
+        return idHotel;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setIdHotel(Long idHotel) {
+        this.idHotel = idHotel;
     }
 
     public String getNome() {

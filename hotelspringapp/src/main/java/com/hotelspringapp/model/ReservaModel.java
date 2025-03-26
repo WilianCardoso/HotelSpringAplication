@@ -2,6 +2,7 @@ package com.hotelspringapp.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -11,22 +12,23 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "reserva")
+@Table(name = "Reserva")
 public class ReservaModel {
 
     @Id
+     @Column(name = "idRederva")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long idReserva;
 
     private LocalDate dataCheckIn;
     private LocalDate dataCheckOut;
 
     @ManyToOne
-    @JoinColumn(name = "hotel_id", nullable = false)
+    @JoinColumn(name = "idHotel", nullable = false)
     private HotelModel hotel;
 
     @ManyToOne
-    @JoinColumn(name = "hospede_id", nullable = false)
+    @JoinColumn(name = "idHospede", nullable = false)
     private HospedeModel hospede;
 
     // Construtores
@@ -41,12 +43,12 @@ public class ReservaModel {
     }
 
     // Getters e Setters
-    public Long getId() {
-        return id;
+    public Long getIdRederva() {
+        return idReserva;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setIdRederva(Long idRederva) {
+        this.idReserva = idRederva;
     }
 
     public LocalDate getDataCheckIn() {

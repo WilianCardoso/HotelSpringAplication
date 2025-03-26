@@ -3,6 +3,7 @@ package com.hotelspringapp.model;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -11,12 +12,13 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "hospede")
+@Table(name = "Hospede")
 public class HospedeModel {
 
     @Id
+    @Column(name = "idHospede")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long idHospede;
 
     private String nome;
     private String cpf;
@@ -35,13 +37,12 @@ public class HospedeModel {
         this.telefone = telefone;
     }
 
-    // Getters e Setters
-    public Long getId() {
-        return id;
+    public Long getIdHospede() {
+        return idHospede;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setIdHospede(Long idHospede) {
+        this.idHospede = idHospede;
     }
 
     public String getNome() {

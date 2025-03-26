@@ -27,10 +27,10 @@ public class ReservaController {
         return "reserva";
     }
 
-    @GetMapping("/{id}")
-    public String buscarReservaPorId(@PathVariable Long id, Model model) {
+    @GetMapping("/{idReserva}")
+    public String buscarReservaPorId(@PathVariable Long idReserva, Model model) {
         try {
-            ReservaModel reserva = reservaService.buscarReservaPorId(id);
+            ReservaModel reserva = reservaService.buscarReservaPorId(idReserva);
             model.addAttribute("reserva", reserva);
             model.addAttribute("modoDetalhes", true); // Adiciona flag para modo detalhes
             return "reserva";
@@ -47,26 +47,26 @@ public class ReservaController {
     }
 
     // Atualizar uma reserva existente
-    @PutMapping("/{id}")
-    public String atualizarReserva(@PathVariable Long id, @RequestBody ReservaModel reservaAtualizada) {
-        reservaService.atualizarReserva(id, reservaAtualizada);
-        return "redirect:/reserva/" + id; // Redireciona para os detalhes da reserva
+    @PutMapping("/{idReserva}")
+    public String atualizarReserva(@PathVariable Long idReserva, @RequestBody ReservaModel reservaAtualizada) {
+        reservaService.atualizarReserva(idReserva, reservaAtualizada);
+        return "redirect:/reserva/" + idReserva; // Redireciona para os detalhes da reserva
     }
 
     // Excluir uma reserva
-    @DeleteMapping("/{id}")
-    public String excluirReserva(@PathVariable Long id) {
-        reservaService.excluirReserva(id);
+    @DeleteMapping("/{idReserva}")
+    public String excluirReserva(@PathVariable Long idReserva) {
+        reservaService.excluirReserva(idReserva);
         return "redirect:/reserva"; // Redireciona para a lista de reservas
     }
 
     // Listar reservas por hóspede e hotel
-    @GetMapping("/hospede/{hospedeId}/hotel/{hotelId}")
+    @GetMapping("/hospede/{idHospede}/hotel/{idHotel}")
     public String listarReservasPorHospedeEHotel(
-            @PathVariable Long hospedeId,
-            @PathVariable Long hotelId, 
+            @PathVariable Long idHospede,
+            @PathVariable Long idHotel, 
             Model model) {
-        List<ReservaModel> reservas = reservaService.listarReservasPorHospedeEHotel(hospedeId, hotelId);
+        List<ReservaModel> reservas = reservaService.listarReservasPorHospedeEHotel(idHospede, idHotel);
         model.addAttribute("reservas", reservas);
         model.addAttribute("modoHospedeHotel", true); // Adiciona flag para este modo
         // Você precisaria injetar os serviços de Hospede e Hotel para buscar estas entidades

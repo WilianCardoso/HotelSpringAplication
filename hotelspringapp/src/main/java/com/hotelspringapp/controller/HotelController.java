@@ -27,10 +27,10 @@ public class HotelController {
         return "hotel"; // Nome do template (hotel.html)
     }
 
-    @GetMapping("/{id}")
-    public String buscarHotelPorId(@PathVariable Long id, Model model) {
+    @GetMapping("/{idHotel}")
+    public String buscarHotelPorId(@PathVariable Long idHotel, Model model) {
         try {
-            HotelModel hotel = hotelService.buscarHotelPorId(id);
+            HotelModel hotel = hotelService.buscarHotelPorId(idHotel);
             model.addAttribute("hotel", hotel);
             return "hotel"; // Nome do template (hotel.html)
         } catch (RecursoNaoEncontradoException e) {
@@ -39,9 +39,9 @@ public class HotelController {
     }
 
     // Adicionar uma reserva a um hotel
-    @PostMapping("/{id}/reserva")
-    public String adicionarReservaAoHotel(@PathVariable Long id, @RequestBody ReservaModel reserva) {
-        hotelService.adicionarReservaAoHotel(id, reserva);
-        return "redirect:/hotel/" + id; // Redireciona para a página de detalhes do hotel
+    @PostMapping("/{idHotel}/reserva")
+    public String adicionarReservaAoHotel(@PathVariable Long idHotel, @RequestBody ReservaModel reserva) {
+        hotelService.adicionarReservaAoHotel(idHotel, reserva);
+        return "redirect:/hotel/" + idHotel; // Redireciona para a página de detalhes do hotel
     }
 }
