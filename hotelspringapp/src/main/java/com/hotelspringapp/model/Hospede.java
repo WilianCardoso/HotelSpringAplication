@@ -1,42 +1,31 @@
 package com.hotelspringapp.model;
 
+import jakarta.persistence.*;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
-
 @Entity
-@Table(name = "Hospede")
-public class HospedeModel {
-
+@Table(name = "hospede")
+public class Hospede {
     @Id
-    @Column(name = "idHospede")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_hospede")
     private Long idHospede;
-
+    
+    @Column(nullable = false)
     private String nome;
+    
+    @Column(nullable = false, unique = true, length = 11)
     private String cpf;
+    
+    @Column(length = 15)
     private String telefone;
+    
+    private String email;
+    
+    @OneToMany(mappedBy = "hospede")
+    private List<Reserva> reservas;
 
-    @OneToMany(mappedBy = "hospede", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ReservaModel> reservas;
-
-    // Construtores
-    public HospedeModel() {
-    }
-
-    public HospedeModel(String nome, String cpf, String telefone) {
-        this.nome = nome;
-        this.cpf = cpf;
-        this.telefone = telefone;
-    }
-
+    // Getters e Setters
     public Long getIdHospede() {
         return idHospede;
     }
@@ -69,11 +58,19 @@ public class HospedeModel {
         this.telefone = telefone;
     }
 
-    public List<ReservaModel> getReservas() {
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public List<Reserva> getReservas() {
         return reservas;
     }
 
-    public void setReservas(List<ReservaModel> reservas) {
+    public void setReservas(List<Reserva> reservas) {
         this.reservas = reservas;
     }
 }

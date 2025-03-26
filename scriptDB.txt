@@ -1,17 +1,18 @@
-CREATE SCHEMA IF NOT EXISTS hoteldb;
+CREATE DATABASE IF NOT EXISTS hoteldb;
 USE hoteldb;
 
--- Tabela Hóspede
-CREATE TABLE IF NOT EXISTS Hospede (
-    idHospede INT AUTO_INCREMENT PRIMARY KEY,
+-- Tabela Hospede
+CREATE TABLE hospede (
+    id_hospede INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-	cpf VARCHAR(11) NOT NULL UNIQUE,
-    telefone VARCHAR(15)
+    cpf VARCHAR(11) NOT NULL UNIQUE,
+    telefone VARCHAR(15),
+    email VARCHAR(100)
 );
 
 -- Tabela Hotel
-CREATE TABLE IF NOT EXISTS Hotel (
-    idHotel INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE hotel (
+    id_hotel INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     endereco VARCHAR(200) NOT NULL,
     cidade VARCHAR(100) NOT NULL,
@@ -19,13 +20,30 @@ CREATE TABLE IF NOT EXISTS Hotel (
 );
 
 -- Tabela Reserva
-CREATE TABLE IF NOT EXISTS Reserva (
-    idReserva INT AUTO_INCREMENT PRIMARY KEY,
-    dataCheckIn DATE NOT NULL,
-    dataCheckOut DATE NOT NULL,
-    idHospede INT NOT NULL,
-    idHotel INT NOT NULL,
-    status ENUM('Confirmada', 'Cancelada', 'Pendente') DEFAULT 'Pendente',
-    FOREIGN KEY (idHospede) REFERENCES Hospede(idHospede),
-    FOREIGN KEY (idHotel) REFERENCES Hotel(idHotel)
+CREATE TABLE reserva (
+    id_reserva INT AUTO_INCREMENT PRIMARY KEY,
+    id_hospede INT NOT NULL,
+    id_hotel INT NOT NULL,
+    data_check_in DATE NOT NULL,
+    data_check_out DATE NOT NULL,
+    status ENUM('CONFIRMADA', 'CANCELADA', 'PENDENTE') DEFAULT 'PENDENTE',
+    FOREIGN KEY (id_hospede) REFERENCES hospede(id_hospede),
+    FOREIGN KEY (id_hotel) REFERENCES hotel(id_hotel)
 );
+
+
+-- Exemplos de Inserts para teste
+INSERT INTO hospede (nome, cpf, telefone, email) VALUES
+('João Silva', '12345678901', '(11) 9999-8888', 'joao.silva@email.com'),
+('Maria Oliveira', '98765432109', '(21) 7777-6666', 'maria.oliveira@email.com'),
+('Carlos Santos', '45678912304', '(31) 5555-4444', 'carlos.santos@email.com');
+
+INSERT INTO hotel (nome, endereco, cidade, telefone) VALUES
+('Hotel Praia Dourada', 'Avenida Beira Mar, 1000', 'Rio de Janeiro', '(21) 4000-1000'),
+('Montanha Resort', 'Estrada da Serra, 500', 'Gramado', '(54) 3500-2000'),
+('Business Hotel SP', 'Avenida Paulista, 2000', 'São Paulo', '(11) 3000-3000');
+
+INSERT INTO reserva (id_hospede, id_hotel, data_check_in, data_check_out, status) VALUES
+(1, 1, '2024-06-01', '2024-06-10', 'CONFIRMADA'),
+(2, 2, '2024-07-15', '2024-07-20', 'PENDENTE'),
+(3, 3, '2024-08-05', '2024-08-12', 'CONFIRMADA');

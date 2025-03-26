@@ -1,11 +1,7 @@
 package com.hotelspringapp.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-import com.hotelspringapp.model.HospedeModel;
-import java.util.Optional;
+import com.hotelspringapp.model.Hospede;
 
-@Repository
-public interface HospedeRepository extends JpaRepository<HospedeModel, Long> {
-    Optional<HospedeModel> findByCpf(String cpf);
+public interface HospedeRepository extends JpaRepository<Hospede, Long> {
 }
