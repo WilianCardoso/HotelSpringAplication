@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Reservas do Hóspede</title>
+    <title th:text="${modoHospedeHotel ? 'Reservas do Hóspede' : 'Lista de Reservas'}"></title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Reservas do Hóspede: <span th:text="${hospede.nome}"></span></h1>
-    <h2>Hotel: <span th:text="${hotel.nome}"></span></h2>
     <div class="container">
+        <!-- Cabeçalho condicional -->
+        <h1 th:if="${modoHospedeHotel}">Reservas do Hóspede: <span th:text="${hospede?.nome}"></span></h1>
+        <h2 th:if="${modoHospedeHotel}">Hotel: <span th:text="${hotel?.nome}"></span></h2>
+        <h1 th:unless="${modoHospedeHotel}">Lista de Reservas</h1>
+        
+        <!-- Tabela de reservas -->
         <table>
             <thead>
                 <tr>
@@ -15,10 +19,23 @@
                     <th>Check-In</th>
                     <th>Check-Out</th>
                     <th>Status</th>
+                    <th th:if="${modoLista}">Ações</th>
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="reserva : ${reservas}">
+                <!-- Modo lista múltiplas reservas -->
+                <tr th:each="reserva : ${reservas}" th:if="${reservas != null}">
+                    <td th:text="${reserva.idReserva}"></td>
+                    <td th:text="${reserva.dataCheckIn}"></td>
+                    <td th:text="${reserva.dataCheckOut}"></td>
+                    <td th:text="${reserva.status}"></td>
+                    <td th:if="${modoLista}">
+                        <a th:href="@{/reserva/{id}(id=${reserva.idReserva})}">Detalhes</a>
+                    </td>
+                </tr>
+                
+                <!-- Modo detalhes de uma única reserva -->
+                <tr th:if="${reserva != null}">
                     <td th:text="${reserva.idReserva}"></td>
                     <td th:text="${reserva.dataCheckIn}"></td>
                     <td th:text="${reserva.dataCheckOut}"></td>
@@ -26,7 +43,15 @@
                 </tr>
             </tbody>
         </table>
-        <a th:href="@{/hospede}">Voltar para Lista de Hóspedes</a>
+
+        <!-- Links condicionais -->
+        <div th:if="${modoLista}">
+            <a th:href="@{/reserva/nova}">Nova Reserva</a>
+        </div>
+        <div th:if="${modoHospedeHotel}">
+            <a th:href="@{/hospede}">Voltar para Lista de Hóspedes</a>
+        </div>
+        <a th:href="@{/index}">Voltar para Página Inicial</a>
     </div>
 </body>
 </html>

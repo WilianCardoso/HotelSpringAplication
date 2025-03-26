@@ -23,7 +23,8 @@ public class ReservaController {
     public String listarReservas(Model model) {
         List<ReservaModel> reservas = reservaService.listarReservas();
         model.addAttribute("reservas", reservas);
-        return "reserva/lista"; // Nome do template (reserva/lista.html)
+        model.addAttribute("modoLista", true); // Adiciona flag para modo lista
+        return "reserva";
     }
 
     @GetMapping("/{id}")
@@ -31,17 +32,18 @@ public class ReservaController {
         try {
             ReservaModel reserva = reservaService.buscarReservaPorId(id);
             model.addAttribute("reserva", reserva);
-            return "reserva/detalhes"; // Nome do template (reserva/detalhes.html)
+            model.addAttribute("modoDetalhes", true); // Adiciona flag para modo detalhes
+            return "reserva";
         } catch (RecursoNaoEncontradoException e) {
-            return "erro"; // Nome do template de erro
+            return "erro";
         }
     }
 
     // Criar uma nova reserva
     @PostMapping
-    public String criarReserva(@RequestBody ReservaModel reserva) {
+    public String criarReserva(@ModelAttribute ReservaModel reserva) {
         reservaService.criarReserva(reserva);
-        return "redirect:/reserva"; // Redireciona para a lista de reservas
+        return "redirect:/reserva";
     }
 
     // Atualizar uma reserva existente
@@ -62,9 +64,14 @@ public class ReservaController {
     @GetMapping("/hospede/{hospedeId}/hotel/{hotelId}")
     public String listarReservasPorHospedeEHotel(
             @PathVariable Long hospedeId,
-            @PathVariable Long hotelId, Model model) {
+            @PathVariable Long hotelId, 
+            Model model) {
         List<ReservaModel> reservas = reservaService.listarReservasPorHospedeEHotel(hospedeId, hotelId);
         model.addAttribute("reservas", reservas);
-        return "reserva/lista"; // Nome do template (reserva/lista.html)
+        model.addAttribute("modoHospedeHotel", true); // Adiciona flag para este modo
+        // Você precisaria injetar os serviços de Hospede e Hotel para buscar estas entidades
+        // model.addAttribute("hospede", hospedeService.buscarPorId(hospedeId));
+        // model.addAttribute("hotel", hotelService.buscarPorId(hotelId));
+        return "reserva";
     }
 }
