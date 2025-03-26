@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import com.hotelspringapp.model.Hospede;
 import com.hotelspringapp.service.HospedeService;
 
 @Controller
@@ -20,7 +22,19 @@ public class HospedeController {
 
     @GetMapping("/{id}")
     public String verHospede(@PathVariable Long id, Model model) {
-        model.addAttribute("hospede", hospedeService.buscarPorId(id));
+        // Buscar o hóspede pelo ID
+        Hospede hospede = hospedeService.buscarPorId(id);
+
+        if (hospede == null) {
+           
+            return "erro";
+        }
+
+       
+        model.addAttribute("hospede", hospede);
+        model.addAttribute("reservas", hospede.getReservas()); 
+                                                            
         return "detalhes-hospede";
     }
+
 }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalhes do Hóspede</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Detalhes do Hóspede</h1>
+        <p><strong>Nome:</strong> <span th:text="${hospede.nome}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${hospede.email}"></span></p>
+        <p><strong>Telefone:</strong> <span th:text="${hospede.telefone}"></span></p>
+        <p><strong>CPF:</strong> <span th:text="${hospede.cpf}"></span></p>
+        
+        <h2>Reservas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Reserva</th>
+                    <th>Hotel</th>
+                    <th>Data Check-In</th>
+                    <th>Data Check-Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="reserva : ${reservas}">
+                    <td th:text="${reserva.idReserva}"></td>
+                    <td th:text="${reserva.hotel.nome}"></td>
+                    <td th:text="${reserva.dataCheckIn}"></td>
+                    <td th:text="${reserva.dataCheckOut}"></td>
+                    <td th:text="${reserva.status}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a th:href="@{/hospede}" class="menu-link">Voltar para a lista de hóspedes</a>
+    </div>
+</body>
+</html>
