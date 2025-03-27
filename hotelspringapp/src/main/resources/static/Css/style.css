@@ -7,6 +7,17 @@ body {
     padding: 0;
 }
 
+header{
+    height: 40px;
+    background-color: #800080;
+}
+
+footer{
+    height: 40px;
+    background-color: #800080;
+    margin-top: auto; /* Garante que o footer fique no fim */
+}
+
 #main-container {
     padding: 20px;
 }
@@ -34,6 +45,7 @@ body {
     margin: 0 auto;
     margin-top: 50px;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    flex: 1; /* Faz o container crescer e empurrar o footer para baixo */
 }
 
 .reserva-container{
