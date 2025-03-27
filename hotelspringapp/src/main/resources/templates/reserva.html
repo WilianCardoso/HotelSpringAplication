@@ -5,6 +5,10 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <header>
+        <h1 class="header-title" th:href="@{/index}" >Sistema de Gerenciamento de Hotéis</h1>
+    </header>
+
     <div class="container">
         <!-- Cabeçalho condicional -->
         <h1 th:if="${modoHospedeHotel != null and modoHospedeHotel}">
