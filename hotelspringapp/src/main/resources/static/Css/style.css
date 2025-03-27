@@ -93,9 +93,12 @@ tr:hover {
 .button {
     display: inline-block;
     background: #800080;
+    font-size: 16px;
     color: #fff;
     padding: 8px 15px;
+    margin-bottom: 10px;
     border-radius: 5px;
+    border: none;
     text-decoration: none;
     transition: background 0.3s;
 }
@@ -119,14 +122,74 @@ tr:hover {
     align-items: start;
 }
 
-input, select{
-    display: block;
-    background-color: #333;
-    color: white;
-    border-radius: 2px;
-    border: black;
+.info-hospede{
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    align-items: center;
 }
 
-.organization-form{
+/* Dedicado ao formulário */
+
+.reserva-container {
+    background: #444;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    margin: 20 auto;
+}
+
+.reserva-container h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+form {
     display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: start;
+    align-items: start;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #ddd;
+
+}
+
+.form-group select,
+.form-group input[type="date"],
+.form-group input[type="text"] {
+    padding: 0.75rem;
+    background-color: #555;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 5px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    outline: none;
+    border-color: #800080;
+    box-shadow: 0 0 0 2px rgba(128, 0, 128, 0.2);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    gap: 1rem;
 }

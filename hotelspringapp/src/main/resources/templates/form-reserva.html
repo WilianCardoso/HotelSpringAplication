@@ -3,12 +3,13 @@
 <head>
     <title>Reservar Hotel</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-    <div class="reserva-container" id="reserva-container">
+    <div class="reserva-container">
         <h1>Nova Reserva</h1>
         <form th:action="@{/reserva}" method="post">
-            <div class="organization-form">
+            <div class="form-group">
                 <label for="idHospede">Hóspede:</label>
                 <select id="idHospede" name="idHospede" required>
                     <option th:each="hospede : ${hospedes}" 
@@ -17,26 +18,26 @@
                 </select>
             </div>
             
-            <div class="organization-form">
+            <div class="form-group">
                 <label for="idHotel">Hotel:</label>
                 <select id="idHotel" name="idHotel" required>
-                <option th:each="hotel : ${hoteis}" 
-                        th:value="${hotel.idHotel}" 
-                        th:text="${hotel.nome}"></option>
+                    <option th:each="hotel : ${hoteis}" 
+                            th:value="${hotel.idHotel}" 
+                            th:text="${hotel.nome}"></option>
                 </select>
             </div>
             
-            <div class="organization-form">
+            <div class="form-group">
                 <label for="dataCheckIn">Check-In:</label>
                 <input type="date" id="dataCheckIn" name="dataCheckIn" required>
             </div>
             
-            <div class="organization-form">
+            <div class="form-group">
                 <label for="dataCheckOut">Check-Out:</label>
                 <input type="date" id="dataCheckOut" name="dataCheckOut" required>
             </div>
             
-            <div class="organization-form">
+            <div class="form-group">
                 <label for="status">Status:</label>
                 <select id="status" name="status" required>
                     <option value="Confirmada">Confirmada</option>
@@ -45,9 +46,11 @@
                 </select>
             </div>
             
+            <div class="form-actions">
+                <button type="submit" class="button">Salvar Reserva</button>
+                <a th:href="@{/index}" class="button secondary">Voltar</a>
+            </div>
         </form>
-        <button type="submit" class="button">Salvar Reserva</button>
-        <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
 </body>
 </html>

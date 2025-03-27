@@ -7,10 +7,13 @@
 <body>
     <div class="container">
         <h1>Detalhes do Hóspede</h1>
-        <p><strong>Nome:</strong> <span th:text="${hospede.nome}"></span></p>
-        <p><strong>Email:</strong> <span th:text="${hospede.email}"></span></p>
-        <p><strong>Telefone:</strong> <span th:text="${hospede.telefone}"></span></p>
-        <p><strong>CPF:</strong> <span th:text="${hospede.cpf}"></span></p>
+        
+        <div class="info-hospede">
+            <p><strong>Nome:</strong> <span th:text="${hospede.nome}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${hospede.email}"></span></p>
+            <p><strong>Telefone:</strong> <span th:text="${hospede.telefone}"></span></p>
+            <p><strong>CPF:</strong> <span th:text="${hospede.cpf}"></span></p>    
+        </div>
         
         <h2>Reservas</h2>
         <table>
