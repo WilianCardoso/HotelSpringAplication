@@ -23,6 +23,14 @@ public class Hotel {
     @Column(length = 15)
     private String telefone;
     
+    @Column(nullable = false)
+    private int andar;
+
+    @Column(nullable = false)
+    private int quarto;
+    
+
+
     @OneToMany(mappedBy = "hotel")
     private List<Reserva> reservas;
 
@@ -74,4 +82,21 @@ public class Hotel {
     public void setReservas(List<Reserva> reservas) {
         this.reservas = reservas;
     }
+
+    public int getAndar() {
+        return andar;
+    }
+
+    public void setAndar(int andar) {
+        this.andar = andar;
+    }
+
+    public int getQuarto() {
+        return quarto;
+    }
+
+    public void setQuarto(int quarto) {
+        this.quarto = quarto;
+    }
 }
+

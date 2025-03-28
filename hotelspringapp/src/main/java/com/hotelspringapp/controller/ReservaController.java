@@ -8,7 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Controller
 @RequestMapping("/reserva")
@@ -40,8 +40,8 @@ public class ReservaController {
     @PostMapping
     public String salvarReserva(@RequestParam Long idHospede,
                                @RequestParam Long idHotel,
-                               @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate dataCheckIn,
-                               @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate dataCheckOut,
+                               @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckIn,
+                               @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckOut,
                                @RequestParam String status) {
         Hospede hospede = hospedeService.buscarPorId(idHospede);
         Hotel hotel = hotelService.buscarPorId(idHotel);

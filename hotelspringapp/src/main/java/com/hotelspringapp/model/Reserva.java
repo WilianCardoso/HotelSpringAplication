@@ -1,7 +1,7 @@
 package com.hotelspringapp.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "reserva")
@@ -10,21 +10,25 @@ public class Reserva {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_reserva")
     private Long idReserva;
-    
+
     @ManyToOne
     @JoinColumn(name = "id_hospede", nullable = false)
     private Hospede hospede;
-    
+
     @ManyToOne
     @JoinColumn(name = "id_hotel", nullable = false)
     private Hotel hotel;
-    
+
     @Column(name = "data_check_in", nullable = false)
-    private LocalDate dataCheckIn;
-    
+    private LocalDateTime dataCheckIn;
+
     @Column(name = "data_check_out", nullable = false)
-    private LocalDate dataCheckOut;
-    
+    private LocalDateTime dataCheckOut;
+
+    public LocalDateTime getDataCheckIn() {
+        return dataCheckIn;
+    }
+
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private StatusReserva status;
@@ -58,19 +62,15 @@ public class Reserva {
         this.hotel = hotel;
     }
 
-    public LocalDate getDataCheckIn() {
-        return dataCheckIn;
-    }
-
-    public void setDataCheckIn(LocalDate dataCheckIn) {
+    public void setDataCheckIn(LocalDateTime dataCheckIn) {
         this.dataCheckIn = dataCheckIn;
     }
 
-    public LocalDate getDataCheckOut() {
+    public LocalDateTime getDataCheckOut() {
         return dataCheckOut;
     }
 
-    public void setDataCheckOut(LocalDate dataCheckOut) {
+    public void setDataCheckOut(LocalDateTime dataCheckOut) {
         this.dataCheckOut = dataCheckOut;
     }
 
