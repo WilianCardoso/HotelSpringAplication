@@ -21,7 +21,9 @@ public class ReservaService {
     }
 
     public Reserva salvar(Reserva reserva) {
-        validarDatasReserva(reserva);
+        if (reserva.getDataCheckOut().isBefore(reserva.getDataCheckIn())) {
+            throw new IllegalArgumentException("Data de check-out não pode ser anterior ao check-in");
+        }
         return reservaRepository.save(reserva);
     }
 

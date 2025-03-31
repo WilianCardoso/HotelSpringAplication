@@ -37,37 +37,40 @@ public class ReservaController {
         return "form-reserva";
     }
 
-    @PostMapping
-public String salvarReserva(@RequestParam Long idHospede,
-        @RequestParam Long idHotel,
-        @RequestParam int andar,
-        @RequestParam int quarto,
-        @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
-        @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
-        @RequestParam String status,
-        Model model) {
-    
-    try {
-        Hospede hospede = hospedeService.buscarPorId(idHospede);
-        Hotel hotel = hotelService.buscarPorId(idHotel);
+@PostMapping
+public String salvarReserva(
+    @RequestParam Long idHospede,
+    @RequestParam Long idHotel,
+    @RequestParam int andar,
+    @RequestParam int quarto,
+    @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
+    @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
+    @RequestParam String status,
+    Model model) {
 
+    try {
         Reserva reserva = new Reserva();
-        reserva.setHospede(hospede);
-        reserva.setHotel(hotel);
+        reserva.setHospede(hospedeService.buscarPorId(idHospede));
+        reserva.setHotel(hotelService.buscarPorId(idHotel));
         reserva.setAndar(andar);
         reserva.setQuarto(quarto);
         reserva.setDataCheckIn(dataCheckIn);
         reserva.setDataCheckOut(dataCheckOut);
-        reserva.setStatus(Reserva.StatusReserva.valueOf(status.toUpperCase()));
+        reserva.setStatus(Reserva.StatusReserva.valueOf(status));
 
         reservaService.salvar(reserva);
         return "redirect:/reserva";
+        
     } catch (IllegalArgumentException e) {
         model.addAttribute("erroData", e.getMessage());
         model.addAttribute("hospedes", hospedeService.listarTodos());
         model.addAttribute("hoteis", hotelService.listarTodos());
-        model.addAttribute("dataCheckIn", dataCheckIn);
-        model.addAttribute("dataCheckOut", dataCheckOut);
+        model.addAttribute("idHospede", idHospede);
+        model.addAttribute("idHotel", idHotel);
+        model.addAttribute("andar", andar);
+        model.addAttribute("quarto", quarto);
+        model.addAttribute("status", status);
+        // Não repassamos dataCheckIn e dataCheckOut para limpar os campos
         return "form-reserva";
     }
 }

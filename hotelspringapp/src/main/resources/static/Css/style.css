@@ -285,3 +285,15 @@ form {
 .button.secondary:hover {
     background: #666;
 }
+
+.error-field {
+    border-color: #ff4444;
+    border-width: 2px;
+}
+
+.error-text {
+    color: #ff4444;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: block;
+}
