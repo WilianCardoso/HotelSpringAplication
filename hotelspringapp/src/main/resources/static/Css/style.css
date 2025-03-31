@@ -257,3 +257,31 @@ form {
     margin-top: 1.5rem;
     gap: 1rem;
 }
+
+/* Provavel correção */
+
+/* Botão de ação nas tabelas */
+.button-center {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.form-group input[type="number"] {
+    padding: 0.75rem;
+    background-color: #555;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 5px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.button.secondary {
+    background: #555;
+}
+
+.button.secondary:hover {
+    background: #666;
+}
