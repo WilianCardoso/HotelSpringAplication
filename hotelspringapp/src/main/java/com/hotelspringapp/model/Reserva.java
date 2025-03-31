@@ -2,7 +2,7 @@ package com.hotelspringapp.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-
+// comentario
 @Entity
 @Table(name = "reserva")
 public class Reserva {
