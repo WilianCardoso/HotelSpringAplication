@@ -27,4 +27,8 @@ public class HospedeService {
     public void deletar(Long id) {
         hospedeRepository.deleteById(id);
     }
+
+    public void excluir(Long id) {
+        hospedeRepository.deleteById(id);
+    }
 }

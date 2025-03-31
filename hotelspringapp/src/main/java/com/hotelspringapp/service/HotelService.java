@@ -19,12 +19,11 @@ public class HotelService {
     public Hotel buscarPorId(Long id) {
         return hotelRepository.findById(id).orElse(null);
     }
-
-    public Hotel salvar(Hotel hotel) {
-        return hotelRepository.save(hotel);
+    public void salvar(Hotel hotel) {
+        hotelRepository.save(hotel);
     }
 
-    public void deletar(Long id) {
+    public void excluir(Long id) {
         hotelRepository.deleteById(id);
     }
 }
