@@ -19,15 +19,17 @@ public class Reserva {
     @JoinColumn(name = "id_hotel", nullable = false)
     private Hotel hotel;
 
+    @Column(nullable = false)
+    private int andar;
+    
+    @Column(nullable = false)
+    private int quarto;
+
     @Column(name = "data_check_in", nullable = false)
     private LocalDateTime dataCheckIn;
 
     @Column(name = "data_check_out", nullable = false)
     private LocalDateTime dataCheckOut;
-
-    public LocalDateTime getDataCheckIn() {
-        return dataCheckIn;
-    }
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
@@ -62,8 +64,29 @@ public class Reserva {
         this.hotel = hotel;
     }
 
+    public int getAndar() {
+        return andar;
+    }
+
+    public void setAndar(int andar) {
+        this.andar = andar;
+    }
+
+    public int getQuarto() {
+        return quarto;
+    }
+
+    public void setQuarto(int quarto) {
+        this.quarto = quarto;
+    }
+
+    public LocalDateTime getDataCheckIn() {
+        return dataCheckIn;
+    }
+
     public void setDataCheckIn(LocalDateTime dataCheckIn) {
         this.dataCheckIn = dataCheckIn;
+        validarDatas();
     }
 
     public LocalDateTime getDataCheckOut() {
@@ -72,6 +95,7 @@ public class Reserva {
 
     public void setDataCheckOut(LocalDateTime dataCheckOut) {
         this.dataCheckOut = dataCheckOut;
+        validarDatas();
     }
 
     public StatusReserva getStatus() {
@@ -80,5 +104,21 @@ public class Reserva {
 
     public void setStatus(StatusReserva status) {
         this.status = status;
+    }
+    
+    public void setStatus(String status) {
+        this.status = StatusReserva.valueOf(status.toUpperCase());
+    }
+
+    // Validação das datas
+    private void validarDatas() {
+        if (this.dataCheckOut != null && this.dataCheckIn != null) {
+            if (this.dataCheckOut.isBefore(this.dataCheckIn)) {
+                throw new IllegalArgumentException("A data de check-out deve ser posterior à data de check-in");
+            }
+            if (this.dataCheckOut.isEqual(this.dataCheckIn)) {
+                throw new IllegalArgumentException("A data de check-out não pode ser igual à data de check-in");
+            }
+        }
     }
 }

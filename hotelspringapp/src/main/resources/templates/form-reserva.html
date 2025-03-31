@@ -36,7 +36,7 @@
             <div class="form-group">
                 <label for="andar">Andar:</label>
                 <select id="andar" name="andar" required>
-                    <option value="">Selecione o andar</option>
+                    <option value="">Selecione o andar desejado:</option>
                     <option th:each="i : ${#numbers.sequence(1, 20)}" 
                             th:value="${i}" 
                             th:text="${i}"></option>
@@ -46,7 +46,7 @@
             <div class="form-group">
                 <label for="quarto">Quarto:</label>
                 <select id="quarto" name="quarto" required>
-                    <option value="">Selecione o quarto</option>
+                    <option value="">Selecione o quarto desejado:</option>
                     <option th:each="i : ${#numbers.sequence(1, 50)}" 
                             th:value="${i}" 
                             th:text="${i}"></option>

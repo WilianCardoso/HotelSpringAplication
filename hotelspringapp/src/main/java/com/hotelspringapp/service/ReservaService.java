@@ -21,6 +21,7 @@ public class ReservaService {
     }
 
     public Reserva salvar(Reserva reserva) {
+        validarDatasReserva(reserva);
         return reservaRepository.save(reserva);
     }
 
@@ -42,5 +43,15 @@ public class ReservaService {
 
     public void excluir(Long id) {
         reservaRepository.deleteById(id);
+    }
+
+    private void validarDatasReserva(Reserva reserva) {
+        if (reserva.getDataCheckOut().isBefore(reserva.getDataCheckIn())) {
+            throw new IllegalArgumentException("A data de check-out não pode ser anterior à data de check-in");
+        }
+        
+        if (reserva.getDataCheckOut().isEqual(reserva.getDataCheckIn())) {
+            throw new IllegalArgumentException("A data de check-out não pode ser igual à data de check-in");
+        }
     }
 }

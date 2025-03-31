@@ -26,6 +26,8 @@ CREATE TABLE reserva (
     id_reserva INT AUTO_INCREMENT PRIMARY KEY,
     id_hospede INT NOT NULL,
     id_hotel INT NOT NULL,
+    andar INT NOT NULL,
+    quarto INT NOT NULL,
     data_check_in DATETIME NOT NULL,
     data_check_out DATETIME NOT NULL,
     status ENUM('CONFIRMADA', 'CANCELADA', 'PENDENTE') DEFAULT 'PENDENTE',
@@ -33,19 +35,27 @@ CREATE TABLE reserva (
     FOREIGN KEY (id_hotel) REFERENCES hotel(id_hotel)
 );
 
-
--- Exemplos de Inserts para teste
+-- Inserts para teste
 INSERT INTO hospede (nome, cpf, telefone, email) VALUES
 ('João Silva', '12345678901', '(11) 9999-8888', 'joao.silva@email.com'),
-('Maria Oliveira', '98765432109', '(21) 7777-6666', 'maria.oliveira@email.com'),
-('Carlos Santos', '45678912304', '(31) 5555-4444', 'carlos.santos@email.com');
+('Maria Oliveira', '98765432109', '(21) 98888-7777', 'maria.oliveira@email.com'),
+('Carlos Santos', '45678912304', '(31) 97777-6666', 'carlos.santos@email.com'),
+('Ana Pereira', '32165498707', '(41) 96666-5555', 'ana.pereira@email.com'),
+('Pedro Costa', '78912345602', '(51) 95555-4444', 'pedro.costa@email.com');
 
-INSERT INTO hotel (nome, endereco,quarto, andar, cidade, telefone) VALUES
-('Hotel Praia Dourada', 'Avenida Beira Mar, 1000','150','30', 'Rio de Janeiro', '(21) 4000-1000'),
-('Montanha Resort', 'Estrada da Serra, 500','150','30', 'Gramado', '(54) 3500-2000'),
-('Business Hotel SP', 'Avenida Paulista, 2000','150','30', 'São Paulo', '(11) 3000-3000');
+INSERT INTO hotel (nome, endereco, cidade, telefone, andar, quarto) VALUES
+('Vice City Beach Resort', 'Avenida Beira Mar, 1000', 'Vice City', '(11) 4002-8922', 5, 10),
+('Grand Vice City Hotel', 'Rua Principal, 500', 'Vice City', '(11) 4002-8923', 8, 20),
+('Sunset Vice Hotel', 'Avenida do Pôr do Sol, 250', 'Vice City', '(11) 4002-8924', 3, 5),
+('Ocean View Plaza', 'Praia dos Sonhos, 750', 'Vice City', '(11) 4002-8925', 10, 15),
+('Downtown Vice Suites', 'Centro Comercial, 300', 'Vice City', '(11) 4002-8926', 7, 12);
 
-INSERT INTO reserva (id_hospede, id_hotel, data_check_in, data_check_out, status) VALUES
-(1, 1, '2024-06-01', '2024-06-10', 'CONFIRMADA'),
-(2, 2, '2024-07-15', '2024-07-20', 'PENDENTE'),
-(3, 3, '2024-08-05', '2024-08-12', 'CONFIRMADA');
+INSERT INTO reserva (id_hospede, id_hotel, andar, quarto, data_check_in, data_check_out, status) VALUES
+(1, 1, 5, 10, '2023-11-15 14:00:00', '2023-11-20 12:00:00', 'CONFIRMADA'),
+(2, 2, 8, 20, '2023-11-18 15:00:00', '2023-11-25 11:00:00', 'CONFIRMADA'),
+(3, 3, 3, 5, '2023-12-01 13:00:00', '2023-12-10 10:00:00', 'PENDENTE'),
+(4, 4, 10, 15, '2023-12-05 16:00:00', '2023-12-15 14:00:00', 'CONFIRMADA'),
+(1, 5, 7, 12, '2023-12-20 12:00:00', '2023-12-31 10:00:00', 'PENDENTE'),
+(5, 1, 5, 8, '2024-01-05 14:00:00', '2024-01-15 12:00:00', 'CONFIRMADA'),
+(3, 2, 8, 18, '2024-01-10 15:00:00', '2024-01-20 11:00:00', 'CANCELADA'),
+(2, 3, 3, 3, '2024-02-01 13:00:00', '2024-02-10 10:00:00', 'PENDENTE');

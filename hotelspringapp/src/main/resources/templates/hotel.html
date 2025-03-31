@@ -22,6 +22,9 @@
                     <th>Endereço</th>
                     <th>Cidade</th>
                     <th>Telefone</th>
+                    <th>Qtd. Andares</th>
+                    <th>Qtd. Quartos</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -31,6 +34,12 @@
                     <td th:text="${hotel.endereco}"></td>
                     <td th:text="${hotel.cidade}"></td>
                     <td th:text="${hotel.telefone}"></td>
+                    <td th:text="${hotel.andar}"></td>
+                    <td th:text="${hotel.quarto}"></td>
+                    <td>
+                        <a th:href="@{'/hotel/editar/' + ${hotel.idHotel}}" class="button small">Editar</a>
+                        <a th:href="@{'/hotel/excluir/' + ${hotel.idHotel}}" class="button secondary small">Excluir</a>
+                    </td>
                 </tr>
             </tbody>
         </table>

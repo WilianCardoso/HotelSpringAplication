@@ -38,24 +38,39 @@ public class ReservaController {
     }
 
     @PostMapping
-    public String salvarReserva(@RequestParam Long idHospede,
-            @RequestParam Long idHotel,
-            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckIn,
-            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckOut,
-            @RequestParam String status) {
+public String salvarReserva(@RequestParam Long idHospede,
+        @RequestParam Long idHotel,
+        @RequestParam int andar,
+        @RequestParam int quarto,
+        @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
+        @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
+        @RequestParam String status,
+        Model model) {
+    
+    try {
         Hospede hospede = hospedeService.buscarPorId(idHospede);
         Hotel hotel = hotelService.buscarPorId(idHotel);
 
         Reserva reserva = new Reserva();
         reserva.setHospede(hospede);
         reserva.setHotel(hotel);
+        reserva.setAndar(andar);
+        reserva.setQuarto(quarto);
         reserva.setDataCheckIn(dataCheckIn);
         reserva.setDataCheckOut(dataCheckOut);
         reserva.setStatus(Reserva.StatusReserva.valueOf(status.toUpperCase()));
 
         reservaService.salvar(reserva);
         return "redirect:/reserva";
+    } catch (IllegalArgumentException e) {
+        model.addAttribute("erroData", e.getMessage());
+        model.addAttribute("hospedes", hospedeService.listarTodos());
+        model.addAttribute("hoteis", hotelService.listarTodos());
+        model.addAttribute("dataCheckIn", dataCheckIn);
+        model.addAttribute("dataCheckOut", dataCheckOut);
+        return "form-reserva";
     }
+}
 
     @GetMapping("/{id}")
     public String verReserva(@PathVariable Long id, Model model) {
