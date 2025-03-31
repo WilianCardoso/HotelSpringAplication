@@ -39,4 +39,8 @@ public class ReservaService {
     public List<Reserva> listarPorHospedeEHotel(Long idHospede, Long idHotel) {
         return reservaRepository.findByHospedeAndHotelId(idHospede, idHotel);
     }
+
+    public void excluir(Long id) {
+        reservaRepository.deleteById(id);
+    }
 }

@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import com.hotelspringapp.model.Hotel;
 import com.hotelspringapp.service.HotelService;
 
 @Controller
@@ -22,5 +24,37 @@ public class HotelController {
     public String verHotel(@PathVariable Long id, Model model) {
         model.addAttribute("hotel", hotelService.buscarPorId(id));
         return "detalhes-hotel";
+    }
+
+    // Formulário para novo hotel
+    @GetMapping("/novo")
+    public String novoHotel(Model model) {
+        model.addAttribute("hotel", new Hotel());
+        return "form-hotel";
+    }
+
+    // Salvar ou atualizar hotel
+    @PostMapping("/salvar")
+    public String salvarHotel(@ModelAttribute Hotel hotel) {
+        hotelService.salvar(hotel);
+        return "redirect:/hotel";
+    }
+
+    // Formulário para editar hotel
+    @GetMapping("/editar/{id}")
+    public String editarHotel(@PathVariable Long id, Model model) {
+        Hotel hotel = hotelService.buscarPorId(id);
+        if (hotel == null) {
+            return "erro";
+        }
+        model.addAttribute("hotel", hotel);
+        return "form-hotel";
+    }
+
+    // Excluir hotel
+    @GetMapping("/excluir/{id}")
+    public String excluirHotel(@PathVariable Long id) {
+        hotelService.excluir(id);
+        return "redirect:/hotel";
     }
 }

@@ -15,10 +15,10 @@ import java.time.LocalDateTime;
 public class ReservaController {
     @Autowired
     private ReservaService reservaService;
-    
+
     @Autowired
     private HospedeService hospedeService;
-    
+
     @Autowired
     private HotelService hotelService;
 
@@ -39,20 +39,20 @@ public class ReservaController {
 
     @PostMapping
     public String salvarReserva(@RequestParam Long idHospede,
-                               @RequestParam Long idHotel,
-                               @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckIn,
-                               @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckOut,
-                               @RequestParam String status) {
+            @RequestParam Long idHotel,
+            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckIn,
+            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm") LocalDateTime dataCheckOut,
+            @RequestParam String status) {
         Hospede hospede = hospedeService.buscarPorId(idHospede);
         Hotel hotel = hotelService.buscarPorId(idHotel);
-        
+
         Reserva reserva = new Reserva();
         reserva.setHospede(hospede);
         reserva.setHotel(hotel);
         reserva.setDataCheckIn(dataCheckIn);
         reserva.setDataCheckOut(dataCheckOut);
         reserva.setStatus(Reserva.StatusReserva.valueOf(status.toUpperCase()));
-        
+
         reservaService.salvar(reserva);
         return "redirect:/reserva";
     }
@@ -75,8 +75,8 @@ public class ReservaController {
 
     @GetMapping("/hospede/{idHospede}/hotel/{idHotel}")
     public String reservasPorHospedeEHotel(@PathVariable Long idHospede,
-                                         @PathVariable Long idHotel,
-                                         Model model) {
+            @PathVariable Long idHotel,
+            Model model) {
         Hospede hospede = hospedeService.buscarPorId(idHospede);
         Hotel hotel = hotelService.buscarPorId(idHotel);
         model.addAttribute("reservas", reservaService.listarPorHospedeEHotel(idHospede, idHotel));
@@ -84,5 +84,11 @@ public class ReservaController {
         model.addAttribute("hotel", hotel);
         model.addAttribute("modoHospedeHotel", true);
         return "reserva";
+    }
+
+    @GetMapping("/excluir/{id}")
+    public String excluirReserva(@PathVariable Long id) {
+        reservaService.excluir(id);
+        return "redirect:/reserva";
     }
 }
