@@ -6,30 +6,31 @@
 </head>
 <body>
     <header>
-        <h1 class="header-title" th:href="@{/index}" >Vice City Hotéis</h1>
+        <h1 class="header-title" th:href="@{/index}">Vice City Hotéis</h1>
     </header>
 
     <div class="container" id="hospede-container">
         <h1>Lista de Hóspedes</h1>
+        <div class="button-center">
+            <a th:href="@{/hospede/novo}" class="button">Cadastrar Hóspede</a>
+        </div>
         <table>
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Nome</th>
-                    <th>Email</th>
+                    <th>CPF</th>
                     <th>Telefone</th>
-                    <th>Ações</th>
+                    <th>Email</th>
                 </tr>
             </thead>
             <tbody>
                 <tr th:each="hospede : ${hospedes}">
                     <td th:text="${hospede.idHospede}"></td>
                     <td th:text="${hospede.nome}"></td>
-                    <td th:text="${hospede.email}"></td>
+                    <td th:text="${hospede.cpf}"></td>
                     <td th:text="${hospede.telefone}"></td>
-                    <td>
-                        <a th:href="@{/hospede/{id}(id=${hospede.idHospede})}" class="button">Ver Reservas</a>
-                    </td>
+                    <td th:text="${hospede.email}"></td>
                 </tr>
             </tbody>
         </table>

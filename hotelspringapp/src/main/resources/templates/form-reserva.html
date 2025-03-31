@@ -7,7 +7,7 @@
 </head>
 <body>
     <header>
-        <h1 class="header-title" th:href="@{/index}" >Vice City Hotéis</h1>
+        <h1 class="header-title" th:href="@{/index}">Vice City Hotéis</h1>
     </header>
 
     <div class="reserva-container">
@@ -16,34 +16,57 @@
             <div class="form-group">
                 <label for="idHospede">Hóspede:</label>
                 <select id="idHospede" name="idHospede" required>
+                    <option value="">Selecione um hóspede</option>
                     <option th:each="hospede : ${hospedes}" 
                             th:value="${hospede.idHospede}" 
-                            th:text="${hospede.nome}"></option>
+                            th:text="${hospede.nome} + ' - ' + ${hospede.cpf}"></option>
                 </select>
             </div>
             
             <div class="form-group">
                 <label for="idHotel">Hotel:</label>
                 <select id="idHotel" name="idHotel" required>
+                    <option value="">Selecione um hotel</option>
                     <option th:each="hotel : ${hoteis}" 
                             th:value="${hotel.idHotel}" 
-                            th:text="${hotel.nome}"></option>
+                            th:text="${hotel.nome} + ' - ' + ${hotel.cidade}"></option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="andar">Andar:</label>
+                <select id="andar" name="andar" required>
+                    <option value="">Selecione o andar</option>
+                    <option th:each="i : ${#numbers.sequence(1, 20)}" 
+                            th:value="${i}" 
+                            th:text="${i}"></option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="quarto">Quarto:</label>
+                <select id="quarto" name="quarto" required>
+                    <option value="">Selecione o quarto</option>
+                    <option th:each="i : ${#numbers.sequence(1, 50)}" 
+                            th:value="${i}" 
+                            th:text="${i}"></option>
                 </select>
             </div>
             
             <div class="form-group">
                 <label for="dataCheckIn">Check-In:</label>
-                <input type="date" id="dataCheckIn" name="dataCheckIn" required>
+                <input type="datetime-local" id="dataCheckIn" name="dataCheckIn" required>
             </div>
             
             <div class="form-group">
                 <label for="dataCheckOut">Check-Out:</label>
-                <input type="date" id="dataCheckOut" name="dataCheckOut" required>
+                <input type="datetime-local" id="dataCheckOut" name="dataCheckOut" required>
             </div>
             
             <div class="form-group">
                 <label for="status">Status:</label>
                 <select id="status" name="status" required>
+                    <option value="">Selecione o status</option>
                     <option value="Confirmada">Confirmada</option>
                     <option value="Pendente">Pendente</option>
                     <option value="Cancelada">Cancelada</option>

@@ -6,11 +6,14 @@
 </head>
 <body>
     <header>
-        <h1 class="header-title" th:href="@{/index}" >Vice City Hotéis</h1>
+        <h1 class="header-title" th:href="@{/index}">Vice City Hotéis</h1>
     </header>
 
     <div class="container" id="hotel-container">
         <h1>Lista de Hotéis</h1>
+        <div class="button-center">
+            <a th:href="@{/hotel/novo}" class="button">Cadastrar Hotel</a>
+        </div>
         <table>
             <thead>
                 <tr>
