@@ -13,7 +13,6 @@
     <div class="reserva-container">
         <h1 th:text="${reserva.idReserva != null} ? 'Editar Reserva' : 'Nova Reserva'">Nova Reserva</h1>
         
-        <!-- Mensagem de erro -->
         <div th:if="${erroData}" class="error-message">
             <span th:text="${erroData}"></span>
         </div>
@@ -23,52 +22,48 @@
             
             <div class="form-group">
                 <label for="idHospede">Hóspede:</label>
-                <select id="idHospede" name="idHospede" required
-                        th:class="${erroData != null} ? 'error-field' : ''">
+                <select id="idHospede" name="idHospede" required>
                     <option value="">Selecione um hóspede</option>
                     <option th:each="hospede : ${hospedes}" 
                             th:value="${hospede.idHospede}" 
                             th:text="${hospede.nome} + ' - ' + ${hospede.cpf}"
-                            th:selected="${(reserva.hospede != null and reserva.hospede.idHospede == hospede.idHospede) or (idHospede != null and idHospede == hospede.idHospede)}">
+                            th:selected="${reserva.hospede != null and reserva.hospede.idHospede == hospede.idHospede}">
                     </option>
                 </select>
             </div>
             
             <div class="form-group">
                 <label for="idHotel">Hotel:</label>
-                <select id="idHotel" name="idHotel" required
-                        th:class="${erroData != null} ? 'error-field' : ''">
+                <select id="idHotel" name="idHotel" required>
                     <option value="">Selecione um hotel</option>
                     <option th:each="hotel : ${hoteis}" 
                             th:value="${hotel.idHotel}" 
                             th:text="${hotel.nome} + ' - ' + ${hotel.cidade}"
-                            th:selected="${(reserva.hotel != null and reserva.hotel.idHotel == hotel.idHotel) or (idHotel != null and idHotel == hotel.idHotel)}">
+                            th:selected="${reserva.hotel != null and reserva.hotel.idHotel == hotel.idHotel}">
                     </option>
                 </select>
             </div>
             
             <div class="form-group">
                 <label for="andar">Andar:</label>
-                <select id="andar" name="andar" required
-                        th:class="${erroData != null} ? 'error-field' : ''">
+                <select id="andar" name="andar" required>
                     <option value="">Selecione o andar</option>
                     <option th:each="i : ${#numbers.sequence(1, 20)}" 
                             th:value="${i}" 
                             th:text="${i}"
-                            th:selected="${(reserva.andar != null and reserva.andar == i) or (andar != null and andar == i)}">
+                            th:selected="${reserva.andar != null and reserva.andar == i}">
                     </option>
                 </select>
             </div>
             
             <div class="form-group">
                 <label for="quarto">Quarto:</label>
-                <select id="quarto" name="quarto" required
-                        th:class="${erroData != null} ? 'error-field' : ''">
+                <select id="quarto" name="quarto" required>
                     <option value="">Selecione o quarto</option>
                     <option th:each="i : ${#numbers.sequence(1, 50)}" 
                             th:value="${i}" 
                             th:text="${i}"
-                            th:selected="${(reserva.quarto != null and reserva.quarto == i) or (quarto != null and quarto == i)}">
+                            th:selected="${reserva.quarto != null and reserva.quarto == i}">
                     </option>
                 </select>
             </div>
@@ -76,34 +71,31 @@
             <div class="form-group">
                 <label for="dataCheckIn">Check-In:</label>
                 <input type="datetime-local" id="dataCheckIn" name="dataCheckIn" required
-                       th:value="${reserva.dataCheckIn != null} ? ${#temporals.format(reserva.dataCheckIn, 'yyyy-MM-dd\'T\'HH:mm')} : ${dataCheckIn != null} ? ${#temporals.format(dataCheckIn, 'yyyy-MM-dd\'T\'HH:mm')} : ''"
-                       th:class="${erroData != null} ? 'error-field' : ''">
+                       th:value="${reserva.dataCheckIn != null} ? ${#temporals.format(reserva.dataCheckIn, 'yyyy-MM-dd') + 'T' + #temporals.format(reserva.dataCheckIn, 'HH:mm')} : ''">
                 <span th:if="${erroData}" class="error-message">Selecione uma data válida</span>
             </div>
             
             <div class="form-group">
                 <label for="dataCheckOut">Check-Out:</label>
                 <input type="datetime-local" id="dataCheckOut" name="dataCheckOut" required
-                       th:value="${reserva.dataCheckOut != null} ? ${#temporals.format(reserva.dataCheckOut, 'yyyy-MM-dd\'T\'HH:mm')} : ${dataCheckOut != null} ? ${#temporals.format(dataCheckOut, 'yyyy-MM-dd\'T\'HH:mm')} : ''"
-                       th:class="${erroData != null} ? 'error-field' : ''">
+                       th:value="${reserva.dataCheckOut != null} ? ${#temporals.format(reserva.dataCheckOut, 'yyyy-MM-dd') + 'T' + #temporals.format(reserva.dataCheckOut, 'HH:mm')} : ''">
                 <span th:if="${erroData}" class="error-message">Selecione uma data válida</span>
             </div>
             
             <div class="form-group">
                 <label for="status">Status:</label>
-                <select id="status" name="status" required
-                        th:class="${erroData != null} ? 'error-field' : ''">
+                <select id="status" name="status" required>
                     <option value="">Selecione o status</option>
                     <option value="CONFIRMADA" 
-                            th:selected="${(reserva.status != null and reserva.status.name() == 'CONFIRMADA') or (status != null and status == 'CONFIRMADA')}">
+                            th:selected="${reserva.status != null and reserva.status.name() == 'CONFIRMADA'}">
                         Confirmada
                     </option>
                     <option value="PENDENTE" 
-                            th:selected="${(reserva.status != null and reserva.status.name() == 'PENDENTE') or (status != null and status == 'PENDENTE')}">
+                            th:selected="${reserva.status != null and reserva.status.name() == 'PENDENTE'}">
                         Pendente
                     </option>
                     <option value="CANCELADA" 
-                            th:selected="${(reserva.status != null and reserva.status.name() == 'CANCELADA') or (status != null and status == 'CANCELADA')}">
+                            th:selected="${reserva.status != null and reserva.status.name() == 'CANCELADA'}">
                         Cancelada
                     </option>
                 </select>
@@ -123,12 +115,7 @@
             
             if (new Date(checkOut.value) <= new Date(checkIn.value)) {
                 e.preventDefault();
-                checkIn.classList.add('error-field');
-                checkOut.classList.add('error-field');
-                
-                // Mostra mensagens de erro
-                const errorMessages = document.querySelectorAll('.error-message');
-                errorMessages.forEach(msg => msg.style.display = 'block');
+                alert('A data de Check-Out deve ser posterior à data de Check-In');
             }
         });
     </script>

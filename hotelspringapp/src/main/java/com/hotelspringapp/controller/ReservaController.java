@@ -114,10 +114,6 @@ public class ReservaController {
     @GetMapping("/editar/{id}")
     public String editarReserva(@PathVariable Long id, Model model) {
         Reserva reserva = reservaService.buscarPorId(id);
-        if (reserva == null) {
-            return "erro";
-        }
-        
         model.addAttribute("reserva", reserva);
         model.addAttribute("hospedes", hospedeService.listarTodos());
         model.addAttribute("hoteis", hotelService.listarTodos());
