@@ -1,16 +1,28 @@
 package com.hotelspringapp.service;
 
-import com.hotelspringapp.model.Reserva;
-import com.hotelspringapp.repository.ReservaRepository;
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.List;
+
+import com.hotelspringapp.model.Hotel;
+import com.hotelspringapp.model.Reserva;
+import com.hotelspringapp.repository.HotelRepository;
+import com.hotelspringapp.repository.ReservaRepository;
+
+import jakarta.persistence.EntityNotFoundException;
 
 @Service
 public class ReservaService {
-    
+
     @Autowired
     private ReservaRepository reservaRepository;
+
+    @Autowired
+    private HotelRepository hotelRepository;
 
     public List<Reserva> listarTodos() {
         return reservaRepository.findAll();
@@ -47,13 +59,59 @@ public class ReservaService {
         reservaRepository.deleteById(id);
     }
 
-    private void validarDatasReserva(Reserva reserva) {
-        if (reserva.getDataCheckOut().isBefore(reserva.getDataCheckIn())) {
-            throw new IllegalArgumentException("A data de check-out não pode ser anterior à data de check-in");
-        }
-        
-        if (reserva.getDataCheckOut().isEqual(reserva.getDataCheckIn())) {
-            throw new IllegalArgumentException("A data de check-out não pode ser igual à data de check-in");
-        }
+    // Verifica se há disponibilidade no hotel para o período
+    public boolean verificarDisponibilidadeHotel(Long idHotel, LocalDateTime checkIn, LocalDateTime checkOut) {
+        // Obtém capacidade total do hotel (andares * quartos por andar)
+        Hotel hotel = hotelRepository.findById(idHotel)
+                .orElseThrow(() -> new EntityNotFoundException("Hotel não encontrado"));
+        int capacidadeTotal = hotel.getAndar() * hotel.getQuarto();
+
+        // Conta reservas ativas no período
+        int reservasAtivas = reservaRepository.countReservasAtivasNoPeriodo(idHotel, checkIn, checkOut);
+
+        return reservasAtivas < capacidadeTotal;
     }
+
+    // Verifica se um andar específico está cheio
+    public boolean verificarAndarDisponivel(Long idHotel, int andar, LocalDateTime checkIn, LocalDateTime checkOut) {
+        Hotel hotel = hotelRepository.findById(idHotel)
+                .orElseThrow(() -> new EntityNotFoundException("Hotel não encontrado"));
+
+        // Verifica se o andar existe no hotel
+        if (andar > hotel.getAndar() || andar < 1) {
+            throw new IllegalArgumentException("Andar inválido");
+        }
+
+        // Calcula quantos quartos já estão reservados neste andar
+        int quartosOcupados = reservaRepository.countQuartosOcupadosNoAndar(idHotel, andar, checkIn, checkOut);
+
+        return quartosOcupados < hotel.getQuarto();
+    }
+
+    // Método completo de verificação
+    public Map<String, Object> verificarDisponibilidadeCompleta(Long idHotel, int andar,
+            LocalDateTime checkIn, LocalDateTime checkOut) {
+        Map<String, Object> resultado = new HashMap<>();
+        boolean hotelDisponivel = verificarDisponibilidadeHotel(idHotel, checkIn, checkOut);
+        boolean andarDisponivel = verificarAndarDisponivel(idHotel, andar, checkIn, checkOut);
+
+        resultado.put("hotelDisponivel", hotelDisponivel);
+        resultado.put("andarDisponivel", andarDisponivel);
+        resultado.put("quartosDisponiveisNoAndar",
+                hotelDisponivel && andarDisponivel
+                        ? calcularQuartosDisponiveisNoAndar(idHotel, andar, checkIn, checkOut)
+                        : 0);
+
+        return resultado;
+    }
+
+    private int calcularQuartosDisponiveisNoAndar(Long idHotel, int andar,
+            LocalDateTime checkIn, LocalDateTime checkOut) {
+        Hotel hotel = hotelRepository.findById(idHotel)
+                .orElseThrow(() -> new EntityNotFoundException("Hotel não encontrado"));
+
+        int quartosOcupados = reservaRepository.countQuartosOcupadosNoAndar(idHotel, andar, checkIn, checkOut);
+        return hotel.getQuarto() - quartosOcupados;
+    }
+
 }
