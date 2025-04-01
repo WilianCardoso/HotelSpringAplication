@@ -278,6 +278,12 @@ form {
     box-sizing: border-box;
 }
 
+.button.small {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    margin: 2px;
+}
+
 .button.secondary {
     background: #555;
 }
@@ -294,6 +300,13 @@ form {
 .error-text {
     color: #ff4444;
     font-size: 0.8rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 0.9rem;
     margin-top: 5px;
     display: block;
 }

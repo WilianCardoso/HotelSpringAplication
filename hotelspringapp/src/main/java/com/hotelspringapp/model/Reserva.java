@@ -86,7 +86,6 @@ public class Reserva {
 
     public void setDataCheckIn(LocalDateTime dataCheckIn) {
         this.dataCheckIn = dataCheckIn;
-        validarDatas();
     }
 
     public LocalDateTime getDataCheckOut() {
@@ -95,7 +94,6 @@ public class Reserva {
 
     public void setDataCheckOut(LocalDateTime dataCheckOut) {
         this.dataCheckOut = dataCheckOut;
-        validarDatas();
     }
 
     public StatusReserva getStatus() {
@@ -109,16 +107,5 @@ public class Reserva {
     public void setStatus(String status) {
         this.status = StatusReserva.valueOf(status.toUpperCase());
     }
-
-    // Validação das datas
-    private void validarDatas() {
-        if (this.dataCheckOut != null && this.dataCheckIn != null) {
-            if (this.dataCheckOut.isBefore(this.dataCheckIn)) {
-                throw new IllegalArgumentException("A data de check-out deve ser posterior à data de check-in");
-            }
-            if (this.dataCheckOut.isEqual(this.dataCheckIn)) {
-                throw new IllegalArgumentException("A data de check-out não pode ser igual à data de check-in");
-            }
-        }
-    }
+    
 }

@@ -44,7 +44,8 @@
                     <td th:text="${#temporals.format(reserva.dataCheckOut, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${reserva.status}"></td>
                     <td>
-                        <a th:href="@{'/reserva/excluir/' + ${reserva.idReserva}}" class="button secondary">Excluir</a>
+                        <a th:href="@{'/reserva/editar/' + ${reserva.idReserva}}" class="button small">Editar</a>
+                        <a th:href="@{'/reserva/excluir/' + ${reserva.idReserva}}" class="button secondary small">Excluir</a>
                     </td>
                 </tr>
             </tbody>

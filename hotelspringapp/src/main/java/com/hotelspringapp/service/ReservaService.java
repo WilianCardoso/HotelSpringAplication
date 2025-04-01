@@ -21,10 +21,31 @@ public class ReservaService {
     }
 
     public Reserva salvar(Reserva reserva) {
-        if (reserva.getDataCheckOut().isBefore(reserva.getDataCheckIn())) {
-            throw new IllegalArgumentException("Data de check-out não pode ser anterior ao check-in");
+        validarDatasReserva(reserva);
+        
+        if (reserva.getIdReserva() != null) {
+            Reserva existente = buscarPorId(reserva.getIdReserva());
+            existente.setHospede(reserva.getHospede());
+            existente.setHotel(reserva.getHotel());
+            existente.setAndar(reserva.getAndar());
+            existente.setQuarto(reserva.getQuarto());
+            existente.setDataCheckIn(reserva.getDataCheckIn());
+            existente.setDataCheckOut(reserva.getDataCheckOut());
+            existente.setStatus(reserva.getStatus());
+            return reservaRepository.save(existente);
+        } else {
+            return reservaRepository.save(reserva);
         }
-        return reservaRepository.save(reserva);
+    }
+
+    private void validarDatasReserva(Reserva reserva) {
+        if (reserva.getDataCheckOut().isBefore(reserva.getDataCheckIn())) {
+            throw new IllegalArgumentException("A data de check-out deve ser posterior à data de check-in");
+        }
+        
+        if (reserva.getDataCheckOut().isEqual(reserva.getDataCheckIn())) {
+            throw new IllegalArgumentException("O período de hospedagem deve ser de pelo menos 1 hora");
+        }
     }
 
     public void deletar(Long id) {
@@ -45,15 +66,5 @@ public class ReservaService {
 
     public void excluir(Long id) {
         reservaRepository.deleteById(id);
-    }
-
-    private void validarDatasReserva(Reserva reserva) {
-        if (reserva.getDataCheckOut().isBefore(reserva.getDataCheckIn())) {
-            throw new IllegalArgumentException("A data de check-out não pode ser anterior à data de check-in");
-        }
-        
-        if (reserva.getDataCheckOut().isEqual(reserva.getDataCheckIn())) {
-            throw new IllegalArgumentException("A data de check-out não pode ser igual à data de check-in");
-        }
     }
 }
