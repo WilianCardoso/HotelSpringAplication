@@ -2,6 +2,9 @@ package com.hotelspringapp.controller;
 
 import com.hotelspringapp.model.*;
 import com.hotelspringapp.service.*;
+
+import java.util.Map;
+import org.springframework.http.ResponseEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
@@ -9,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+
 //comentario
 @Controller
 @RequestMapping("/reserva")
@@ -37,21 +41,18 @@ public class ReservaController {
         return "form-reserva";
     }
 
-    @PostMapping("/salvar")
+    @PostMapping
     public String salvarReserva(
-            @RequestParam(required = false) Long idReserva,
             @RequestParam Long idHospede,
             @RequestParam Long idHotel,
             @RequestParam int andar,
             @RequestParam int quarto,
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
-            @RequestParam String status,
-            Model model) {
+            @RequestParam String status, Model model) {
 
         try {
             Reserva reserva = new Reserva();
-            reserva.setIdReserva(idReserva);
             reserva.setHospede(hospedeService.buscarPorId(idHospede));
             reserva.setHotel(hotelService.buscarPorId(idHotel));
             reserva.setAndar(andar);
@@ -62,18 +63,28 @@ public class ReservaController {
 
             reservaService.salvar(reserva);
             return "redirect:/reserva";
-            
+
         } catch (IllegalArgumentException e) {
-            model.addAttribute("erroData", e.getMessage());
-            model.addAttribute("hospedes", hospedeService.listarTodos());
-            model.addAttribute("hoteis", hotelService.listarTodos());
-            model.addAttribute("idHospede", idHospede);
-            model.addAttribute("idHotel", idHotel);
-            model.addAttribute("andar", andar);
-            model.addAttribute("quarto", quarto);
-            model.addAttribute("status", status);
-            return "form-reserva";
+            model.addAttribute("erro", "Erro nas datas: " + e.getMessage());
+        } catch (IllegalStateException e) {
+            model.addAttribute("erro", "Conflito de reserva: " + e.getMessage());
+        } catch (Exception e) {
+            model.addAttribute("erro", "Erro ao criar reserva: " + e.getMessage());
         }
+
+        // Recarrega os dados no formulário em caso de erro
+        model.addAttribute("hospedes", hospedeService.listarTodos());
+        model.addAttribute("hoteis", hotelService.listarTodos());
+        model.addAttribute("idHospede", idHospede);
+        model.addAttribute("idHotel", idHotel);
+        model.addAttribute("andar", andar);
+        model.addAttribute("quarto", quarto);
+        model.addAttribute("dataCheckIn", dataCheckIn);
+        model.addAttribute("dataCheckOut", dataCheckOut);
+        model.addAttribute("status", status);
+
+        return "form-reserva";
+
     }
 
     @GetMapping("/{id}")
@@ -111,12 +122,19 @@ public class ReservaController {
         return "redirect:/reserva";
     }
 
-    @GetMapping("/editar/{id}")
-    public String editarReserva(@PathVariable Long id, Model model) {
-        Reserva reserva = reservaService.buscarPorId(id);
-        model.addAttribute("reserva", reserva);
-        model.addAttribute("hospedes", hospedeService.listarTodos());
-        model.addAttribute("hoteis", hotelService.listarTodos());
-        return "form-reserva";
+    @GetMapping("/verificar")
+    public ResponseEntity<?> verificarDisponibilidade(
+            @RequestParam Long idHotel,
+            @RequestParam int andar,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime checkIn,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime checkOut) {
+
+        try {
+            Map<String, Object> disponibilidade = reservaService
+                    .verificarDisponibilidadeCompleta(idHotel, andar, checkIn, checkOut);
+            return ResponseEntity.ok(disponibilidade);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }
