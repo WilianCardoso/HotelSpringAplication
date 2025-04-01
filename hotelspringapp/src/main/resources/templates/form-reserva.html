@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title th:text="${reserva.idReserva != null} ? 'Editar Reserva' : 'Nova Reserva'">Reservar Hotel</title>
+    <title th:text="${reserva != null and reserva.idReserva != null} ? 'Editar Reserva' : 'Nova Reserva'">Reservar Hotel</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
@@ -11,13 +11,13 @@
     </header>
 
     <div class="reserva-container">
-        <h1 th:text="${reserva.idReserva != null} ? 'Editar Reserva' : 'Nova Reserva'">Nova Reserva</h1>
+        <h1 th:text="${reserva != null and reserva.idReserva != null} ? 'Editar Reserva' : 'Nova Reserva'">Nova Reserva</h1>
         
-        <div th:if="${erroData}" class="error-message">
-            <span th:text="${erroData}"></span>
+        <div th:if="${erro}" class="error-message">
+            <span th:text="${erro}"></span>
         </div>
         
-        <form th:action="@{/reserva/salvar}" method="post" id="reservaForm">
+        <form th:action="@{/reserva}" method="post" id="reservaForm">
             <input type="hidden" name="idReserva" th:value="${reserva.idReserva}"/>
             
             <div class="form-group">
@@ -72,14 +72,12 @@
                 <label for="dataCheckIn">Check-In:</label>
                 <input type="datetime-local" id="dataCheckIn" name="dataCheckIn" required
                        th:value="${reserva.dataCheckIn != null} ? ${#temporals.format(reserva.dataCheckIn, 'yyyy-MM-dd') + 'T' + #temporals.format(reserva.dataCheckIn, 'HH:mm')} : ''">
-                <span th:if="${erroData}" class="error-message">Selecione uma data válida</span>
             </div>
             
             <div class="form-group">
                 <label for="dataCheckOut">Check-Out:</label>
                 <input type="datetime-local" id="dataCheckOut" name="dataCheckOut" required
                        th:value="${reserva.dataCheckOut != null} ? ${#temporals.format(reserva.dataCheckOut, 'yyyy-MM-dd') + 'T' + #temporals.format(reserva.dataCheckOut, 'HH:mm')} : ''">
-                <span th:if="${erroData}" class="error-message">Selecione uma data válida</span>
             </div>
             
             <div class="form-group">
@@ -102,7 +100,7 @@
             </div>
             
             <div class="form-actions">
-                <button type="submit" class="button" th:text="${reserva.idReserva != null} ? 'Atualizar' : 'Salvar'">Salvar</button>
+                <button type="submit" class="button" th:text="${reserva != null and reserva.idReserva != null} ? 'Atualizar' : 'Salvar'">Salvar</button>
                 <a th:href="@{/reserva}" class="button secondary">Cancelar</a>
             </div>
         </form>

@@ -36,6 +36,7 @@ public class ReservaController {
 
     @GetMapping("/nova")
     public String novaReserva(Model model) {
+        model.addAttribute("reserva", new Reserva());
         model.addAttribute("hospedes", hospedeService.listarTodos());
         model.addAttribute("hoteis", hotelService.listarTodos());
         return "form-reserva";
@@ -136,5 +137,18 @@ public class ReservaController {
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
+    }
+
+    @GetMapping("/editar/{id}")
+    public String editarReserva(@PathVariable Long id, Model model) {
+        Reserva reserva = reservaService.buscarPorId(id);
+        if (reserva == null) {
+            return "redirect:/reserva"; 
+        }
+        
+        model.addAttribute("reserva", reserva);
+        model.addAttribute("hospedes", hospedeService.listarTodos());
+        model.addAttribute("hoteis", hotelService.listarTodos());
+        return "form-reserva";
     }
 }
