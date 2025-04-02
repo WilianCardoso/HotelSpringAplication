@@ -47,7 +47,7 @@
                     <td th:text="${reserva.status}"></td>
                     <td>
                         <a th:href="@{'/reserva/editar/' + ${reserva.idReserva}}" class="button small">Editar</a>
-                        <a th:href="@{'/reserva/excluir/' + ${reserva.idReserva}}" class="button secondary small">Excluir</a>
+                        <a th:href="@{'/reserva/excluir/' + ${reserva.idReserva}}" class="button secondary small" onclick="confirmarExclusao(event)">Excluir</a>
                     </td>
                 </tr>
             </tbody>
@@ -55,29 +55,26 @@
         <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
 </body>
+<script>
+    function confirmarExclusao(event){
+        event.preventDefault();
+        const idHospede = event.currentTarget.getAttribute('data-id');
 
-<!-- Alert bacana -->
-<script th:inline="javascript">
-    /* alertas de sucesso/erro */
-    const sucesso = /*[[${sucesso}]]*/ null;
-    const erro = /*[[${erro}]]*/ null;
-    
-    if (sucesso) {
         Swal.fire({
-            icon: 'success',
-            title: sucesso,
-            showConfirmButton: false,
-            timer: 1500
-        });
-    }
-    
-    if (erro) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Erro!',
-            text: erro,
-            confirmButtonText: 'OK'
+            title: 'Tem certeza?',
+            text: "Você realmente deseja excluir este hóspede?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#800080', // Roxo para combinar com seu tema
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Sim, excluir!',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = `/hospede/excluir/${idHospede}`;
+            }
         });
     }
 </script>
+
 </html>
