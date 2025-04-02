@@ -4,6 +4,8 @@
     <title th:text="${reserva != null and reserva.idReserva != null} ? 'Editar Reserva' : 'Nova Reserva'">Reservar Hotel</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <header>
@@ -108,16 +110,22 @@
 
     <script>
         document.getElementById('reservaForm').addEventListener('submit', function(e) {
-            const checkIn = document.getElementById('dataCheckIn');
-            const checkOut = document.getElementById('dataCheckOut');
+            const checkIn = new Date(document.getElementById('dataCheckIn').value);
+            const checkOut = new Date(document.getElementById('dataCheckOut').value);
             
-            if (new Date(checkOut.value) <= new Date(checkIn.value)) {
+            if (checkOut <= checkIn) {
                 e.preventDefault();
-                alert('A data de Check-Out deve ser posterior à data de Check-In');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Erro!',
+                    text: "O check-out deve ser posterior a sua data de check-in!",
+                    confirmButtonText: 'OK'
+                }).then(() => {
+                    document.getElementById('dataCheckOut').focus();
+                });
+                return false;
             }
         });
-
-
     </script>
 </body>
 </html>
