@@ -9,6 +9,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
+       
+    @Query("SELECT COUNT(r) > 0 FROM Reserva r WHERE r.hotel.idHotel = :idHotel")
+    boolean existsByHotelId(@Param("idHotel") Long idHotel);
     
     @Query("SELECT r FROM Reserva r WHERE r.hospede.idHospede = :idHospede")
     List<Reserva> findByHospedeId(@Param("idHospede") Long idHospede);
@@ -20,7 +23,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     List<Reserva> findByHospedeAndHotelId(@Param("idHospede") Long idHospede, @Param("idHotel") Long idHotel);
 
     @Query("SELECT CASE WHEN COUNT(r) > 0 THEN true ELSE false END FROM Reserva r WHERE r.hospede.idHospede = :idHospede")
-    boolean existsByHospedeId(Long idHospede);
+    boolean existsByHospedeId(@Param("idHospede") Long idHospede);
 
     @Query("SELECT COUNT(r) FROM Reserva r WHERE " +
            "r.hotel.idHotel = :idHotel AND " +

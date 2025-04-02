@@ -26,14 +26,14 @@ public class HospedeController {
         return "hospede";
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/detalhes/{id}")
     public String verHospede(@PathVariable Long id, Model model) {
         Hospede hospede = hospedeService.buscarPorId(id);
 
         if (hospede == null) {
-
             return "erro";
         }
+        
         model.addAttribute("hospede", hospede);
         model.addAttribute("reservas", hospede.getReservas());
 
