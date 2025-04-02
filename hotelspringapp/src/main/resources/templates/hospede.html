@@ -3,6 +3,8 @@
 <head>
     <title>Lista de Hóspedes</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <header>
@@ -10,6 +12,10 @@
     </header>
 
     <div class="container" id="hospede-container">
+        <!-- Mensagens de alerta -->
+        <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
         <h1>Lista de Hóspedes</h1>
         <div class="button-center">
             <a th:href="@{/hospede/novo}" class="button">Cadastrar Hóspede</a>
@@ -22,6 +28,7 @@
                     <th>CPF</th>
                     <th>Telefone</th>
                     <th>Email</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -31,10 +38,39 @@
                     <td th:text="${hospede.cpf}"></td>
                     <td th:text="${hospede.telefone}"></td>
                     <td th:text="${hospede.email}"></td>
+                    <td>
+                        <a th:href="@{/hospede/editar/{id}(id=${hospede.idHospede})}" class="button small">Editar</a>
+                        <a th:href="@{/hospede/excluir/{id}(id=${hospede.idHospede})}" class="button secondary small">Excluir</a>
+                    </td>
                 </tr>
             </tbody>
         </table>
         <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
+
+    <!-- Alert bacana -->
+    <script th:inline="javascript">
+        /* alertas de sucesso/erro */
+        const sucesso = /*[[${sucesso}]]*/ null;
+        const erro = /*[[${erro}]]*/ null;
+        
+        if (sucesso) {
+            Swal.fire({
+                icon: 'success',
+                title: sucesso,
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+        
+        if (erro) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro!',
+                text: erro,
+                confirmButtonText: 'OK'
+            });
+        }
+    </script>
 </body>
 </html>

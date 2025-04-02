@@ -19,7 +19,10 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     @Query("SELECT r FROM Reserva r WHERE r.hospede.idHospede = :idHospede AND r.hotel.idHotel = :idHotel")
     List<Reserva> findByHospedeAndHotelId(@Param("idHospede") Long idHospede, @Param("idHotel") Long idHotel);
 
-            @Query("SELECT COUNT(r) FROM Reserva r WHERE " +
+    @Query("SELECT CASE WHEN COUNT(r) > 0 THEN true ELSE false END FROM Reserva r WHERE r.hospede.idHospede = :idHospede")
+    boolean existsByHospedeId(Long idHospede);
+
+    @Query("SELECT COUNT(r) FROM Reserva r WHERE " +
            "r.hotel.idHotel = :idHotel AND " +
            "r.status IN ('CONFIRMADA', 'CHECKIN_REALIZADO') AND " +
            "((r.dataCheckIn BETWEEN :checkIn AND :checkOut) OR " +
@@ -40,4 +43,18 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
                                   @Param("andar") int andar,
                                   @Param("checkIn") LocalDateTime checkIn,
                                   @Param("checkOut") LocalDateTime checkOut);
+    
+    @Query("SELECT COUNT(r) FROM Reserva r WHERE " +
+           "r.hotel.idHotel = :idHotel AND " +
+           "r.andar = :andar AND " +
+           "r.quarto = :quarto AND " +
+           "r.status IN ('CONFIRMADA', 'CHECKIN_REALIZADO') AND " +
+           "((r.dataCheckIn BETWEEN :checkIn AND :checkOut) OR " +
+           "(r.dataCheckOut BETWEEN :checkIn AND :checkOut) OR " +
+           "(r.dataCheckIn <= :checkIn AND r.dataCheckOut >= :checkOut))")
+    int countReservasParaQuarto(@Param("idHotel") Long idHotel,
+                              @Param("andar") int andar,
+                              @Param("quarto") int quarto,
+                              @Param("checkIn") LocalDateTime checkIn,
+                              @Param("checkOut") LocalDateTime checkOut);
 }

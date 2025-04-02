@@ -3,6 +3,8 @@
 <head>
     <title>Lista de Hotéis</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <header>
@@ -45,5 +47,30 @@
         </table>
         <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
+
+    <!-- Alert bacana -->
+    <script th:inline="javascript">
+        /* alertas de sucesso/erro */
+        const sucesso = /*[[${sucesso}]]*/ null;
+        const erro = /*[[${erro}]]*/ null;
+        
+        if (sucesso) {
+            Swal.fire({
+                icon: 'success',
+                title: sucesso,
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+        
+        if (erro) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro!',
+                text: erro,
+                confirmButtonText: 'OK'
+            });
+        }
+    </script>
 </body>
 </html>
