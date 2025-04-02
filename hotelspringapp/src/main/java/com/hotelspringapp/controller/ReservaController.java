@@ -6,12 +6,9 @@ import com.hotelspringapp.service.*;
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
 
 //comentario
 @Controller
@@ -43,46 +40,34 @@ public class ReservaController {
     }
 
     @PostMapping
-    public String salvarReserva(
-            @RequestParam Long idHospede,
-            @RequestParam Long idHotel,
-            @RequestParam int andar,
-            @RequestParam int quarto,
-            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
-            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
-            @RequestParam String status, Model model) {
-
+    public String salvarReserva(Reserva reserva, Model model) {
         try {
-            Reserva reserva = new Reserva();
-            reserva.setHospede(hospedeService.buscarPorId(idHospede));
-            reserva.setHotel(hotelService.buscarPorId(idHotel));
-            reserva.setAndar(andar);
-            reserva.setQuarto(quarto);
-            reserva.setDataCheckIn(dataCheckIn);
-            reserva.setDataCheckOut(dataCheckOut);
-            reserva.setStatus(Reserva.StatusReserva.valueOf(status));
+            // Buscar e definir o hotel pelo ID
+            if (reserva.getHotel() != null && reserva.getHotel().getIdHotel() != null) {
+                reserva.setHotel(hotelService.buscarPorId(reserva.getHotel().getIdHotel()));
+            } else {
+                throw new IllegalArgumentException("Hotel não selecionado.");
+            }
 
+            // Buscar e definir o hóspede pelo ID
+            if (reserva.getHospede() != null && reserva.getHospede().getIdHospede() != null) {
+                reserva.setHospede(hospedeService.buscarPorId(reserva.getHospede().getIdHospede()));
+            } else {
+                throw new IllegalArgumentException("Hóspede não selecionado.");
+            }
+
+            // Salvar reserva
             reservaService.salvar(reserva);
             return "redirect:/reserva";
 
         } catch (IllegalArgumentException e) {
-            model.addAttribute("erro", "Erro nas datas: " + e.getMessage());
-        } catch (IllegalStateException e) {
-            model.addAttribute("erro", "Conflito de reserva: " + e.getMessage());
+            model.addAttribute("erro", "Erro: " + e.getMessage());
         } catch (Exception e) {
             model.addAttribute("erro", "Erro ao criar reserva: " + e.getMessage());
         }
-
-        // Recarrega os dados no formulário em caso de erro
+        // Recarregar listas no formulário
         model.addAttribute("hospedes", hospedeService.listarTodos());
         model.addAttribute("hoteis", hotelService.listarTodos());
-        model.addAttribute("idHospede", idHospede);
-        model.addAttribute("idHotel", idHotel);
-        model.addAttribute("andar", andar);
-        model.addAttribute("quarto", quarto);
-        model.addAttribute("dataCheckIn", dataCheckIn);
-        model.addAttribute("dataCheckOut", dataCheckOut);
-        model.addAttribute("status", status);
 
         return "form-reserva";
 
@@ -125,17 +110,30 @@ public class ReservaController {
 
     @GetMapping("/verificar")
     public ResponseEntity<?> verificarDisponibilidade(
-            @RequestParam Long idHotel,
-            @RequestParam int andar,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime checkIn,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime checkOut) {
+            @ModelAttribute Reserva reserva) {
 
         try {
+            // Buscar e definir o hotel pelo ID
+            if (reserva.getHotel() != null && reserva.getHotel().getIdHotel() != null) {
+                reserva.setHotel(hotelService.buscarPorId(reserva.getHotel().getIdHotel()));
+            } else {
+                throw new IllegalArgumentException("Hotel não selecionado.");
+            }
+
+            // Verificar disponibilidade com os dados da reserva
             Map<String, Object> disponibilidade = reservaService
-                    .verificarDisponibilidadeCompleta(idHotel, andar, checkIn, checkOut);
+                    .verificarDisponibilidadeCompleta(
+                            reserva.getHotel().getIdHotel(),
+                            reserva.getAndar(),
+                            reserva.getDataCheckIn(),
+                            reserva.getDataCheckOut());
+
             return ResponseEntity.ok(disponibilidade);
+
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body("Erro: " + e.getMessage());
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body("Erro ao verificar disponibilidade: " + e.getMessage());
         }
     }
 
@@ -143,9 +141,9 @@ public class ReservaController {
     public String editarReserva(@PathVariable Long id, Model model) {
         Reserva reserva = reservaService.buscarPorId(id);
         if (reserva == null) {
-            return "redirect:/reserva"; 
+            return "redirect:/reserva";
         }
-        
+
         model.addAttribute("reserva", reserva);
         model.addAttribute("hospedes", hospedeService.listarTodos());
         model.addAttribute("hoteis", hotelService.listarTodos());
