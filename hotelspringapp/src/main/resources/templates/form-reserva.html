@@ -22,7 +22,7 @@
             
             <div class="form-group">
                 <label for="idHospede">Hóspede:</label>
-                <select id="idHospede" name="idHospede" required>
+                <select id="idHospede" name="hospede.idHospede" required>
                     <option value="">Selecione um hóspede</option>
                     <option th:each="hospede : ${hospedes}" 
                             th:value="${hospede.idHospede}" 
@@ -34,7 +34,7 @@
             
             <div class="form-group">
                 <label for="idHotel">Hotel:</label>
-                <select id="idHotel" name="idHotel" required>
+                <select id="idHotel" name="hotel.idHotel" required>
                     <option value="">Selecione um hotel</option>
                     <option th:each="hotel : ${hoteis}" 
                             th:value="${hotel.idHotel}" 
@@ -116,6 +116,8 @@
                 alert('A data de Check-Out deve ser posterior à data de Check-In');
             }
         });
+
+        
     </script>
 </body>
 </html>
