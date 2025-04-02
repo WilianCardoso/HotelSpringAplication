@@ -2,10 +2,10 @@ package com.hotelspringapp.service;
 
 import com.hotelspringapp.model.Reserva;
 import com.hotelspringapp.repository.ReservaRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -14,14 +14,13 @@ public class ReservaService {
     @Autowired
     private ReservaRepository reservaRepository;
 
-    @Autowired
-
     public List<Reserva> listarTodos() {
         return reservaRepository.findAll();
     }
 
     public Reserva buscarPorId(Long id) {
-        return reservaRepository.findById(id).orElse(null);
+        return reservaRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Reserva não encontrada"));
     }
 
     public Reserva salvar(Reserva reserva) {
@@ -29,14 +28,20 @@ public class ReservaService {
             throw new IllegalArgumentException("Data de check-out não pode ser anterior ao check-in");
         }
 
-        if (!verificarQuartoDisponivel(reserva.getHotel().getIdHotel(), reserva.getAndar(), reserva.getQuarto(),
-                reserva.getDataCheckIn(), reserva.getDataCheckOut())) {
+        if (!verificarQuartoDisponivel(reserva)) {
             throw new IllegalArgumentException("O quarto já está ocupado nesse período. Escolha outro.");
         }
+
         return reservaRepository.save(reserva);
     }
 
     public void excluir(Long id) {
+        Reserva reserva = buscarPorId(id);
+
+        if ("CHECKIN_REALIZADO".equals(reserva.getStatus())) {
+            throw new IllegalStateException("Não é possível excluir uma reserva com check-in realizado.");
+        }
+
         reservaRepository.deleteById(id);
     }
 
@@ -48,10 +53,17 @@ public class ReservaService {
         return reservaRepository.findByHospedeAndHotelId(idHospede, idHotel);
     }
 
-    private boolean verificarQuartoDisponivel(Long idHotel, int andar, int quarto, LocalDateTime checkIn,
-            LocalDateTime checkOut) {
-        int reservasParaEsseQuarto = reservaRepository.countReservasParaQuarto(idHotel, andar, quarto, checkIn,
-                checkOut);
+    private boolean verificarQuartoDisponivel(Reserva reserva) {
+        int reservasParaEsseQuarto = reservaRepository.countReservasParaQuarto(
+                reserva.getHotel().getIdHotel(),
+                reserva.getAndar(),
+                reserva.getQuarto(),
+                reserva.getDataCheckIn(),
+                reserva.getDataCheckOut());
         return reservasParaEsseQuarto == 0;
+    }
+
+    public boolean verificarSeHotelTemReservas(Long idHotel) {
+        return reservaRepository.existsByHotelId(idHotel);
     }
 }

@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.hotelspringapp.model.Hospede;
 import com.hotelspringapp.repository.HospedeRepository;
-import com.hotelspringapp.repository.ReservaRepository;
 
 import java.util.List;
 
@@ -14,7 +13,7 @@ public class HospedeService {
     private HospedeRepository hospedeRepository;
 
     @Autowired
-    private ReservaRepository reservaRepository;
+    private ReservaService reservaService;
 
     public List<Hospede> listarTodos() {
         return hospedeRepository.findAll();
@@ -37,6 +36,6 @@ public class HospedeService {
     }
 
     public boolean temReservas(Long idHospede) {
-        return reservaRepository.existsByHospedeId(idHospede);
+        return reservaService.verificarSeHotelTemReservas(idHospede);
     }
 }

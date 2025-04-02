@@ -5,11 +5,13 @@ import org.springframework.stereotype.Service;
 import com.hotelspringapp.model.Hotel;
 import com.hotelspringapp.repository.HotelRepository;
 import com.hotelspringapp.repository.ReservaRepository;
+import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
 
 @Service
 public class HotelService {
+
     @Autowired
     private HotelRepository hotelRepository;
 
@@ -21,8 +23,10 @@ public class HotelService {
     }
 
     public Hotel buscarPorId(Long id) {
-        return hotelRepository.findById(id).orElse(null);
+        return hotelRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Hotel não encontrado"));
     }
+
     public void salvar(Hotel hotel) {
         hotelRepository.save(hotel);
     }
@@ -31,7 +35,10 @@ public class HotelService {
         return reservaRepository.existsByHotelId(idHotel);
     }
 
-    public void excluir(Long id) {
-        hotelRepository.deleteById(id);
+    public void excluir(Long idHotel) {
+        if (reservaRepository.existsByHotelId(idHotel)) {
+            throw new IllegalStateException("Não é possível excluir um hotel com reservas ativas.");
+        }
+        hotelRepository.deleteById(idHotel);
     }
 }

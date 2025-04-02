@@ -2,6 +2,7 @@ package com.hotelspringapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -53,14 +54,13 @@ public class HotelController {
         return "form-hotel";
     }
 
-    @GetMapping("/excluir/{id}")
-    public String excluirHotel(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    @PostMapping("/excluir/{id}")
+    public ResponseEntity<String> excluirHotel(@PathVariable Long id) {
         try {
             hotelService.excluir(id);
-            redirectAttributes.addFlashAttribute("sucesso", "Hotel excluído com sucesso!");
-        } catch (DataIntegrityViolationException e) {
-            redirectAttributes.addFlashAttribute("erro", "Não é possível excluir: O hotel possui reservas associadas!");
+            return ResponseEntity.ok("Hotel excluído com sucesso!");
+        } catch (IllegalStateException e) {
+            return ResponseEntity.badRequest().body("Não é possível excluir o hotel, pois há reservas ativas.");
         }
-        return "redirect:/hotel";
     }
 }
