@@ -40,6 +40,7 @@
                     <td th:text="${hospede.email}"></td>
                     <td>
                         <a th:href="@{/hospede/editar/{id}(id=${hospede.idHospede})}" class="button small">Editar</a>
+                        <a th:href="@{/hospede/detalhes/{id}(id=${hospede.idHospede})}" class="button small">Detalhes</a>
                         <a th:href="@{/hospede/excluir/{id}(id=${hospede.idHospede})}" class="button secondary small">Excluir</a>
                     </td>
                 </tr>

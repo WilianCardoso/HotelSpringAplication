@@ -12,6 +12,10 @@
     </header>
 
     <div class="container" id="hotel-container">
+        <!-- Mensagens de alerta -->
+        <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
         <h1>Lista de Hotéis</h1>
         <div class="button-center">
             <a th:href="@{/hotel/novo}" class="button">Cadastrar Hotel</a>
@@ -46,11 +50,9 @@
             </tbody>
         </table>
         <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
-    </div>
 
-    <!-- Alert bacana -->
+        <!-- Alert bacana -->
     <script th:inline="javascript">
-        /* alertas de sucesso/erro */
         const sucesso = /*[[${sucesso}]]*/ null;
         const erro = /*[[${erro}]]*/ null;
         
@@ -72,5 +74,6 @@
             });
         }
     </script>
+    </div>
 </body>
 </html>
