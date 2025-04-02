@@ -36,6 +36,19 @@ public class ReservaService {
         if (reserva.getDataCheckOut().isBefore(reserva.getDataCheckIn())) {
             throw new IllegalArgumentException("Data de check-out não pode ser anterior ao check-in");
         }
+
+        // Verifica se o quarto está disponível
+        boolean quartoDisponivel = verificarQuartoDisponivel(
+                reserva.getHotel().getIdHotel(),
+                reserva.getAndar(),
+                reserva.getQuarto(),
+                reserva.getDataCheckIn(),
+                reserva.getDataCheckOut());
+
+        if (!quartoDisponivel) {
+            throw new IllegalArgumentException("O quarto já está ocupado nesse período. Escolha outro.");
+        }
+
         return reservaRepository.save(reserva);
     }
 
@@ -112,6 +125,13 @@ public class ReservaService {
 
         int quartosOcupados = reservaRepository.countQuartosOcupadosNoAndar(idHotel, andar, checkIn, checkOut);
         return hotel.getQuarto() - quartosOcupados;
+    }
+
+    public boolean verificarQuartoDisponivel(Long idHotel, int andar, int quarto, LocalDateTime checkIn,
+            LocalDateTime checkOut) {
+        int reservasParaEsseQuarto = reservaRepository.countReservasParaQuarto(idHotel, andar, quarto, checkIn,
+                checkOut);
+        return reservasParaEsseQuarto == 0; // Retorna true se não há reservas nesse quarto no período
     }
 
 }
