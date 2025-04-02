@@ -3,8 +3,6 @@ package com.hotelspringapp.controller;
 import com.hotelspringapp.model.*;
 import com.hotelspringapp.service.*;
 
-import java.util.Map;
-import org.springframework.http.ResponseEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -106,35 +104,6 @@ public class ReservaController {
     public String excluirReserva(@PathVariable Long id) {
         reservaService.excluir(id);
         return "redirect:/reserva";
-    }
-
-    @GetMapping("/verificar")
-    public ResponseEntity<?> verificarDisponibilidade(
-            @ModelAttribute Reserva reserva) {
-
-        try {
-            // Buscar e definir o hotel pelo ID
-            if (reserva.getHotel() != null && reserva.getHotel().getIdHotel() != null) {
-                reserva.setHotel(hotelService.buscarPorId(reserva.getHotel().getIdHotel()));
-            } else {
-                throw new IllegalArgumentException("Hotel não selecionado.");
-            }
-
-            // Verificar disponibilidade com os dados da reserva
-            Map<String, Object> disponibilidade = reservaService
-                    .verificarDisponibilidadeCompleta(
-                            reserva.getHotel().getIdHotel(),
-                            reserva.getAndar(),
-                            reserva.getDataCheckIn(),
-                            reserva.getDataCheckOut());
-
-            return ResponseEntity.ok(disponibilidade);
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body("Erro: " + e.getMessage());
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body("Erro ao verificar disponibilidade: " + e.getMessage());
-        }
     }
 
     @GetMapping("/editar/{id}")
