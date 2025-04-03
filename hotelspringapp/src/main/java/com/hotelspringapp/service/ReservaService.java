@@ -66,4 +66,8 @@ public class ReservaService {
     public boolean verificarSeHotelTemReservas(Long idHotel) {
         return reservaRepository.existsByHotelId(idHotel);
     }
+
+    public boolean existemReservasPorHospede(Long idHospede) {
+        return !reservaRepository.findByHospedeId(idHospede).isEmpty();
+    }
 }
