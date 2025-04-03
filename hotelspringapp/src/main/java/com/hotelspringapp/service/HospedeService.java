@@ -35,6 +35,6 @@ public class HospedeService {
     }
 
     public boolean temReservas(Long idHospede) {
-        return reservaService.existemReservasPorHospede(idHospede);
+        return reservaService.verificarSeHotelTemReservas(idHospede);
     }
 }
