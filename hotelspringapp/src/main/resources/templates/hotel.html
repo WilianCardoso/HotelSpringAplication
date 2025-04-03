@@ -3,6 +3,7 @@
 <head>
     <title>Lista de Hotéis</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
@@ -11,6 +12,10 @@
     </header>
 
     <div class="container">
+        <!-- Mensagens de alerta -->
+        <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
         <h1>Lista de Hotéis</h1>
         
         <div class="button-center">
@@ -41,7 +46,7 @@
                     <td th:text="${hotel.quarto}"></td>
                     <td>
                         <a th:href="@{'/hotel/editar/' + ${hotel.idHotel}}" class="button small">Editar</a>
-                        <a class="button secondary small" th:data-id="${hotel.idHotel}" onclick="confirmarExclusao(this)">Excluir</a>
+                        <a th:href="@{'/hotel/excluir/' + ${hotel.idHotel}}" class="button secondary small">Excluir</a>
                     </td>
                 </tr>
             </tbody>
@@ -49,23 +54,26 @@
         <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
 
-    <script>
-        function confirmarExclusao(buttonElement) {
-            const idHotel = buttonElement.getAttribute('data-id');
-    
+    <!-- Alert bacana -->
+    <script th:inline="javascript">
+        const sucesso = /*[[${sucesso}]]*/ null;
+        const erro = /*[[${erro}]]*/ null;
+        
+        if (sucesso) {
             Swal.fire({
-                title: 'Tem certeza?',
-                text: "Você realmente deseja excluir este hotel?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#800080',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Sim, excluir!',
-                cancelButtonText: 'Cancelar'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    window.location.href = '/hotel/excluir/' + idHotel;
-                }
+                icon: 'success',
+                title: sucesso,
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+        
+        if (erro) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro!',
+                text: erro,
+                confirmButtonText: 'OK'
             });
         }
     </script>

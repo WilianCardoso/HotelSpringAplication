@@ -22,7 +22,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
                      "r.hotel.idHotel = :idHotel AND " +
                      "r.andar = :andar AND " +
                      "r.quarto = :quarto AND " +
-                     "r.status IN ('CONFIRMADA', 'CHECKIN_REALIZADO') AND " +
+                     "r.status IN ('CONFIRMADA') AND " +
                      "((r.dataCheckIn BETWEEN :checkIn AND :checkOut) OR " +
                      "(r.dataCheckOut BETWEEN :checkIn AND :checkOut) OR " +
                      "(r.dataCheckIn <= :checkIn AND r.dataCheckOut >= :checkOut))")
