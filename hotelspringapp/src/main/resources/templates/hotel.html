@@ -1,53 +1,47 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Lista de Reservas</title>
+    <title>Lista de Hotéis</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <header>
-        <h1 class="header-title" th:href="@{/index}">Vice City Hotéis</h1>
+        <h1 class="header-title">Vice City Hotéis</h1>
     </header>
 
-    <div class="container" id="reserva-container">
-        <h1 th:if="${modoLista}">Lista de Reservas</h1>
-        <h1 th:if="${modoHospedeHotel}">Reservas de <span th:text="${hospede.nome}"></span> 
-            <span th:if="${hotel != null}">no Hotel <span th:text="${hotel.nome}"></span></span>
-        </h1>
+    <div class="container">
+        <h1>Lista de Hotéis</h1>
         
         <div class="button-center">
-            <a th:href="@{/reserva/nova}" class="button">Nova Reserva</a>
+            <a th:href="@{/hotel/novo}" class="button">Novo Hotel</a>
         </div>
         
         <table>
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Hóspede</th>
-                    <th>Hotel</th>
-                    <th>Qtd. Andares</th>
-                    <th>Qtd. Quartos</th>
-                    <th>Check-In</th>
-                    <th>Check-Out</th>
-                    <th>Status</th>
+                    <th>Nome</th>
+                    <th>Endereço</th>
+                    <th>Cidade</th>
+                    <th>Telefone</th>
+                    <th>Andares</th>
+                    <th>Quartos</th>
                     <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
-                <tr th:each="reserva : ${reservas}">
-                    <td th:text="${reserva.idReserva}"></td>
-                    <td th:text="${reserva.hospede.nome}"></td>
-                    <td th:text="${reserva.hotel.nome}"></td>
-                    <td th:text="${reserva.andar}"></td>
-                    <td th:text="${reserva.quarto}"></td>
-                    <td th:text="${#temporals.format(reserva.dataCheckIn, 'dd/MM/yyyy HH:mm')}"></td>
-                    <td th:text="${#temporals.format(reserva.dataCheckOut, 'dd/MM/yyyy HH:mm')}"></td>
-                    <td th:text="${reserva.status}"></td>
+                <tr th:each="hotel : ${hoteis}">
+                    <td th:text="${hotel.idHotel}"></td>
+                    <td th:text="${hotel.nome}"></td>
+                    <td th:text="${hotel.endereco}"></td>
+                    <td th:text="${hotel.cidade}"></td>
+                    <td th:text="${hotel.telefone}"></td>
+                    <td th:text="${hotel.andar}"></td>
+                    <td th:text="${hotel.quarto}"></td>
                     <td>
-                        <a th:href="@{'/reserva/editar/' + ${reserva.idReserva}}" class="button small">Editar</a>
-                        <a class="button secondary small" th:data-id="${reserva.idReserva}" onclick="confirmarExclusao(this)">Excluir</a>
+                        <a th:href="@{'/hotel/editar/' + ${hotel.idHotel}}" class="button small">Editar</a>
+                        <a class="button secondary small" th:data-id="${hotel.idHotel}" onclick="confirmarExclusao(this)">Excluir</a>
                     </td>
                 </tr>
             </tbody>
@@ -57,11 +51,11 @@
 
     <script>
         function confirmarExclusao(buttonElement) {
-            const idReserva = buttonElement.getAttribute('data-id');
+            const idHotel = buttonElement.getAttribute('data-id');
     
             Swal.fire({
                 title: 'Tem certeza?',
-                text: "Você realmente deseja excluir esta reserva?",
+                text: "Você realmente deseja excluir este hotel?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#800080',
@@ -70,10 +64,10 @@
                 cancelButtonText: 'Cancelar'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.location.href = '/reserva/excluir/' + idReserva;
+                    window.location.href = '/hotel/excluir/' + idHotel;
                 }
             });
         }
-        </script>
+    </script>
 </body>
 </html>

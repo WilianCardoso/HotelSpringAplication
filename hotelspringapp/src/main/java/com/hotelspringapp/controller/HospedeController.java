@@ -33,7 +33,7 @@ public class HospedeController {
         if (hospede == null) {
             return "erro";
         }
-        
+
         model.addAttribute("hospede", hospede);
         model.addAttribute("reservas", hospede.getReservas());
 
@@ -65,14 +65,12 @@ public class HospedeController {
     @GetMapping("/excluir/{id}")
     public String excluirHospede(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
-            if (hospedeService.temReservas(id)) {
-                redirectAttributes.addFlashAttribute("erro", "Não é possível excluir: hóspede possui reservas associadas!");
-            } else {
-                hospedeService.excluir(id);
-                redirectAttributes.addFlashAttribute("sucesso", "Hóspede excluído com sucesso!");
-            }
-        } catch (DataIntegrityViolationException e) {
-            redirectAttributes.addFlashAttribute("erro", "Erro ao excluir: hóspede possui reservas associadas!");
+            hospedeService.excluir(id);
+            redirectAttributes.addFlashAttribute("sucesso", "Hóspede excluído com sucesso!");
+        } catch (IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("erro", e.getMessage());
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erro", "Erro ao excluir hóspede!");
         }
         return "redirect:/hospede";
     }
