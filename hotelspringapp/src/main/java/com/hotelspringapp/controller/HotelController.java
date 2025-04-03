@@ -9,6 +9,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.hotelspringapp.model.Hotel;
 import com.hotelspringapp.service.HotelService;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Controller
 @RequestMapping("/hotel")
 public class HotelController {
@@ -57,6 +59,8 @@ public class HotelController {
         try {
             hotelService.excluir(id);
             redirectAttributes.addFlashAttribute("sucesso", "Hotel excluído com sucesso!");
+        } catch (EntityNotFoundException e) {
+            redirectAttributes.addFlashAttribute("erro", "Hotel não encontrado!");
         } catch (IllegalStateException e) {
             redirectAttributes.addFlashAttribute("erro", e.getMessage());
         } catch (Exception e) {

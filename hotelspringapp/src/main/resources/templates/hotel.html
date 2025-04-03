@@ -5,6 +5,7 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
     <header>
@@ -12,50 +13,73 @@
     </header>
 
     <div class="container">
-        <!-- Mensagens de alerta -->
-        <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
-        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
-
         <h1>Lista de Hotéis</h1>
         
         <div class="button-center">
             <a th:href="@{/hotel/novo}" class="button">Novo Hotel</a>
         </div>
         
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nome</th>
-                    <th>Endereço</th>
-                    <th>Cidade</th>
-                    <th>Telefone</th>
-                    <th>Andares</th>
-                    <th>Quartos</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="hotel : ${hoteis}">
-                    <td th:text="${hotel.idHotel}"></td>
-                    <td th:text="${hotel.nome}"></td>
-                    <td th:text="${hotel.endereco}"></td>
-                    <td th:text="${hotel.cidade}"></td>
-                    <td th:text="${hotel.telefone}"></td>
-                    <td th:text="${hotel.andar}"></td>
-                    <td th:text="${hotel.quarto}"></td>
-                    <td>
-                        <a th:href="@{'/hotel/editar/' + ${hotel.idHotel}}" class="button small">Editar</a>
-                        <a th:href="@{'/hotel/excluir/' + ${hotel.idHotel}}" class="button secondary small">Excluir</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Endereço</th>
+                        <th>Cidade</th>
+                        <th>Telefone</th>
+                        <th>Andares</th>
+                        <th>Quartos</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="hotel : ${hoteis}">
+                        <td th:text="${hotel.idHotel}"></td>
+                        <td th:text="${hotel.nome}"></td>
+                        <td th:text="${hotel.endereco}"></td>
+                        <td th:text="${hotel.cidade}"></td>
+                        <td th:text="${hotel.telefone}"></td>
+                        <td th:text="${hotel.andar}"></td>
+                        <td th:text="${hotel.quarto}"></td>
+                        <td class="actions">
+                            <a th:href="@{'/hotel/editar/' + ${hotel.idHotel}}" class="button small">Editar</a>
+                            <form th:action="@{'/hotel/excluir/' + ${hotel.idHotel}}" method="post" class="delete-form">
+                                <button type="button" class="button secondary small delete-btn">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
         <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
     </div>
 
-    <!-- Alert bacana -->
     <script th:inline="javascript">
+        // Confirmação de exclusão
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const form = this.closest('form');
+                
+                Swal.fire({
+                    title: 'Tem certeza?',
+                    text: "Você não poderá reverter isso!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sim, excluir!',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+
+        // Alertas de sucesso/erro
         const sucesso = /*[[${sucesso}]]*/ null;
         const erro = /*[[${erro}]]*/ null;
         
