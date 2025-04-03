@@ -57,7 +57,7 @@ public class HospedeController {
         if (hospede == null) {
             return "erro";
         }
-        model.addAttribute("hospede", hospede); // Certifique-se que está usando "hospede" como nome do atributo
+        model.addAttribute("hospede", hospede);
         return "form-hospede";
     }
 
