@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.hotelspringapp.model.Hotel;
 import com.hotelspringapp.service.HotelService;
@@ -53,12 +54,15 @@ public class HotelController {
     }
 
     @PostMapping("/excluir/{id}")
-    public ResponseEntity<String> excluirHotel(@PathVariable Long id) {
+    public String excluirHotel(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
             hotelService.excluir(id);
-            return ResponseEntity.ok("Hotel excluído com sucesso!");
+            redirectAttributes.addFlashAttribute("sucesso", "Hotel excluído com sucesso!");
         } catch (IllegalStateException e) {
-            return ResponseEntity.badRequest().body("Não é possível excluir o hotel, pois há reservas ativas.");
+            redirectAttributes.addFlashAttribute("erro", e.getMessage());
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erro", "Erro ao excluir hotel!");
         }
+        return "redirect:/hotel";
     }
 }
