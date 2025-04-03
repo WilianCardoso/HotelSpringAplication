@@ -27,15 +27,14 @@ public class HospedeService {
         return hospedeRepository.save(hospede);
     }
 
-    public void deletar(Long id) {
-        hospedeRepository.deleteById(id);
-    }
-
     public void excluir(Long id) {
+        if (temReservas(id)) {
+            throw new IllegalStateException("Não é possível excluir: hóspede possui reservas associadas!");
+        }
         hospedeRepository.deleteById(id);
     }
 
     public boolean temReservas(Long idHospede) {
-        return reservaService.verificarSeHotelTemReservas(idHospede);
+        return reservaService.existemReservasPorHospede(idHospede);
     }
 }
