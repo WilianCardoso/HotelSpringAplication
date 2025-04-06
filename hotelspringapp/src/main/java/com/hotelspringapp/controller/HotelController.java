@@ -3,7 +3,6 @@ package com.hotelspringapp.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -38,15 +37,14 @@ public class HotelController {
 
     @PostMapping("/salvar")
     public String salvarHotel(@ModelAttribute Hotel hotel,
-            BindingResult result,
-            RedirectAttributes redirectAttributes) {
-        if (result.hasErrors()) {
-            return "form-hotel";
+                             RedirectAttributes redirectAttributes) {
+        try {
+            hotelService.salvar(hotel);
+            redirectAttributes.addFlashAttribute("sucesso",
+                    hotel.getIdHotel() != null ? "Hotel atualizado com sucesso!" : "Hotel cadastrado com sucesso!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erro", "Erro ao salvar hotel: " + e.getMessage());
         }
-
-        hotelService.salvar(hotel);
-        redirectAttributes.addFlashAttribute("sucesso",
-                hotel.getIdHotel() != null ? "Hotel atualizado com sucesso!" : "Hotel cadastrado com sucesso!");
         return "redirect:/hotel";
     }
 

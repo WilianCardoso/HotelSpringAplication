@@ -87,7 +87,6 @@ public class Hotel {
         this.reservas = reservas;
     }
 
-    // Métodos auxiliares para manter a consistência dos relacionamentos
     public void addQuarto(Quarto quarto) {
         quartos.add(quarto);
         quarto.setHotel(this);
