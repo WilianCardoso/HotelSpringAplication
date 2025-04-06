@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Reservas - Vice City Hotéis</title>
-    <link rel="stylesheet" type="text/css" href="/css/styles.css" />
+    <title>Lista de Reservas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
-    <header class="header">
-        <a th:href="@{/index}">
-            <h1 class="header-title">Vice City Hotéis</h1>
-        </a>
-        <nav>
-            <ul>
-                <li><a th:href="@{/hospede}">Hóspedes</a></li>
-                <li><a th:href="@{/hotel}">Hotéis</a></li>
-                <li><a th:href="@{/quarto}">Quartos</a></li>
-                <li><a th:href="@{/reserva}">Reservas</a></li>
-            </ul>
-        </nav>
+    <header>
+        <h1 class="header-title">Vice City Hotéis</h1>
     </header>
 
     <main class="container">
         <div class="table-header">
             <h2>Lista de Reservas</h2>
-            <a class="button" th:href="@{/reserva/form}">Nova Reserva</a>
+            <a class="button" th:href="@{/reserva/nova}">Nova Reserva</a>
         </div>
 
         <table>
@@ -45,14 +37,15 @@
                     <td th:text="${reserva.idReserva}"></td>
                     <td th:text="${reserva.hospede.nome}"></td>
                     <td th:text="${reserva.hotel.nome}"></td>
-                    <td th:text="${reserva.quarto.andar}"></td> <!-- Corrigido -->
-                    <td th:text="${reserva.quarto.numero}"></td> <!-- Corrigido -->
+                    <td th:text="${reserva.quarto.andar}"></td>
+                    <td th:text="${reserva.quarto.numero}"></td>
                     <td th:text="${#temporals.format(reserva.dataCheckIn, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${#temporals.format(reserva.dataCheckOut, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${reserva.status}"></td>
                     <td>
-                        <a th:href="@{'/reserva/editar/' + ${reserva.idReserva}}" class="button small">Editar</a>
-                        <a th:href="@{'/reserva/excluir/' + ${reserva.idReserva}}" class="button secondary small">Excluir</a>
+                        <a th:href="@{'/reserva/editar/{id}' + ${reserva.idReserva}}" class="button small">Editar</a>
+                        <a th:href="@{/reserva/deletar/{id}' + ${reserva.idReserva}}"
+                            class="button secondary small">Excluir</a>
                     </td>
                 </tr>
             </tbody>
@@ -63,4 +56,5 @@
         <p>&copy; 2025 Vice City Hotéis. Todos os direitos reservados.</p>
     </footer>
 </body>
+
 </html>

@@ -10,18 +10,18 @@ public class Hospede {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_hospede")
     private Long idHospede;
-    
+
     @Column(nullable = false)
     private String nome;
-    
+
     @Column(nullable = false, unique = true, length = 11)
     private String cpf;
-    
+
     @Column(length = 15)
     private String telefone;
-    
+
     private String email;
-    
+
     @OneToMany(mappedBy = "hospede")
     private List<Reserva> reservas;
 

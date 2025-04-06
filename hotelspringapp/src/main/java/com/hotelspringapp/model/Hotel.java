@@ -1,6 +1,7 @@
 package com.hotelspringapp.model;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -23,11 +24,11 @@ public class Hotel {
     @Column(length = 15)
     private String telefone;
 
-    @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL)
-    private List<Quarto> quartos;
+    @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Quarto> quartos = new ArrayList<>();
 
-    @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL)
-    private List<Reserva> reservas;
+    @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Reserva> reservas = new ArrayList<>();
 
     // Getters e Setters
     public Long getIdHotel() {
@@ -84,5 +85,26 @@ public class Hotel {
 
     public void setReservas(List<Reserva> reservas) {
         this.reservas = reservas;
+    }
+
+    // Métodos auxiliares para manter a consistência dos relacionamentos
+    public void addQuarto(Quarto quarto) {
+        quartos.add(quarto);
+        quarto.setHotel(this);
+    }
+
+    public void removeQuarto(Quarto quarto) {
+        quartos.remove(quarto);
+        quarto.setHotel(null);
+    }
+
+    public void addReserva(Reserva reserva) {
+        reservas.add(reserva);
+        reserva.setHotel(this);
+    }
+
+    public void removeReserva(Reserva reserva) {
+        reservas.remove(reserva);
+        reserva.setHotel(null);
     }
 }

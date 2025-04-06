@@ -11,7 +11,6 @@ import java.util.List;
 
 @Service
 public class HotelService {
-
     @Autowired
     private HotelRepository hotelRepository;
 
@@ -27,8 +26,8 @@ public class HotelService {
                 .orElseThrow(() -> new EntityNotFoundException("Hotel não encontrado"));
     }
 
-    public void salvar(Hotel hotel) {
-        hotelRepository.save(hotel);
+    public Hotel salvar(Hotel hotel) {
+        return hotelRepository.save(hotel);
     }
 
     public boolean temReservas(Long idHotel) {
@@ -36,9 +35,17 @@ public class HotelService {
     }
 
     public void excluir(Long idHotel) {
-        if (reservaRepository.existsByHotelId(idHotel)) {
+        Hotel hotel = buscarPorId(idHotel);
+        if (!hotel.getReservas().isEmpty()) {
             throw new IllegalStateException("Não é possível excluir um hotel com reservas ativas.");
         }
+        if (!hotel.getQuartos().isEmpty()) {
+            throw new IllegalStateException("Não é possível excluir um hotel com quartos cadastrados.");
+        }
         hotelRepository.deleteById(idHotel);
+    }
+
+    public int contarQuartosPorHotel(Long idHotel) {
+        return buscarPorId(idHotel).getQuartos().size();
     }
 }

@@ -1,39 +1,68 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
     <title>Nova Reserva</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
 <body>
-    <h1>Nova Reserva</h1>
-    <form th:action="@{/reserva}" method="post">
-        <label for="idHospede">Hóspede:</label>
-        <select id="idHospede" name="idHospede" required>
-            <option th:each="h : ${hospedes}" th:value="${h.id}" th:text="${h.nome}"></option>
-        </select><br><br>
+    <header>
+        <h1 class="header-title" th:href="@{/index}">Vice City Hotéis</h1>
+    </header>
 
-        <label for="idQuarto">Quarto:</label>
-        <select id="idQuarto" name="idQuarto" required>
-            <option th:each="q : ${quartos}" 
-                    th:value="${q.id}" 
-                    th:text="'Andar ' + ${q.andar} + ' - Quarto ' + ${q.numero} + ' - ' + ${q.hotel.nome}">
-            </option>
-        </select><br><br>
+    <div class="reserva-container">
+        <h1>Nova Reserva</h1>
+        <form th:action="@{/reserva}" method="post">
+            <div class="form-group">
+                <label for="idHospede">Hóspede:</label>
+                <select id="idHospede" name="idHospede" required>
+                    <option th:each="h : ${hospedes}" th:value="${h.idHospede}" th:text="${h.nome}"></option>
+                </select>
+            </div>
 
-        <label for="dataCheckIn">Check-in:</label>
-        <input type="datetime-local" id="dataCheckIn" name="dataCheckIn" required><br><br>
+            <div class="form-group">
+                <label for="idHotel">Hotel:</label>
+                <select id="idHotel" name="idHotel" required>
+                    <option th:each="h : ${hoteis}" th:value="${h.idHotel}" th:text="${h.nome}"></option>
+                </select>
+            </div>
 
-        <label for="dataCheckOut">Check-out:</label>
-        <input type="datetime-local" id="dataCheckOut" name="dataCheckOut" required><br><br>
+            <div class="form-group">
+                <label for="idQuarto">Quarto:</label>
+                <select id="idQuarto" name="idQuarto" required>
+                    <option th:each="q : ${quartos}" th:value="${q.id}"
+                        th:text="'Andar ' + ${q.andar} + ' - Quarto ' + ${q.numero} + ' - ' + ${q.hotel.nome}">
+                    </option>
+                </select>
+            </div>
 
-        <label for="status">Status:</label>
-        <select id="status" name="status" required>
-            <option value="CONFIRMADA">Confirmada</option>
-            <option value="CANCELADA">Cancelada</option>
-            <option value="PENDENTE">Pendente</option>
-        </select><br><br>
+            <div class="form-group">
+                <label for="dataCheckIn">Check-in:</label>
+                <input type="datetime-local" id="dataCheckIn" name="dataCheckIn" required>
+            </div>
 
-        <button type="submit">Salvar Reserva</button>
-    </form>
+            <div class="form-group">
+                <label for="dataCheckOut">Check-out:</label>
+                <input type="datetime-local" id="dataCheckOut" name="dataCheckOut" required>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status:</label>
+                <select id="status" name="status" required>
+                    <option value="CONFIRMADA">Confirmada</option>
+                    <option value="CANCELADA">Cancelada</option>
+                    <option value="PENDENTE">Pendente</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button">Salvar Reserva</button>
+                <a th:href="@{/reserva}" class="button secondary">Voltar</a>
+            </div>
+        </form>
+    </div>
 </body>
+
 </html>

@@ -14,10 +14,14 @@ import java.time.LocalDateTime;
 @RequestMapping("/reserva")
 public class ReservaController {
 
-    @Autowired private ReservaService reservaService;
-    @Autowired private HospedeService hospedeService;
-    @Autowired private QuartoService quartoService;
-    @Autowired private HotelService hotelService; 
+    @Autowired
+    private ReservaService reservaService;
+    @Autowired
+    private HospedeService hospedeService;
+    @Autowired
+    private QuartoService quartoService;
+    @Autowired
+    private HotelService hotelService;
 
     @GetMapping
     public String listarReservas(Model model) {
@@ -31,26 +35,26 @@ public class ReservaController {
     public String novaReserva(Model model) {
         model.addAttribute("hospedes", hospedeService.listarTodos());
         model.addAttribute("quartos", quartoService.listarTodos());
-        model.addAttribute("hoteis", hotelService.listarTodos()); 
+        model.addAttribute("hoteis", hotelService.listarTodos());
         return "form-reserva";
     }
 
     @PostMapping
     public String salvarReserva(@RequestParam Long idHospede,
-                                 @RequestParam Long idQuarto,
-                                 @RequestParam Long idHotel, 
-                                 @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
-                                 @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
-                                 @RequestParam String status) {
+            @RequestParam Long idQuarto,
+            @RequestParam Long idHotel,
+            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
+            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
+            @RequestParam String status) {
 
         Hospede hospede = hospedeService.buscarPorId(idHospede);
         Quarto quarto = quartoService.buscarPorId(idQuarto);
-        Hotel hotel = hotelService.buscarPorId(idHotel); 
+        Hotel hotel = hotelService.buscarPorId(idHotel);
 
         Reserva reserva = new Reserva();
         reserva.setHospede(hospede);
         reserva.setQuarto(quarto);
-        reserva.setHotel(hotel); 
+        reserva.setHotel(hotel);
         reserva.setDataCheckIn(dataCheckIn);
         reserva.setDataCheckOut(dataCheckOut);
         reserva.setStatus(status);
@@ -59,10 +63,17 @@ public class ReservaController {
         return "redirect:/reserva";
     }
 
-    @GetMapping("/{id}")
-    public String verReserva(@PathVariable Long id, Model model) {
-        model.addAttribute("reserva", reservaService.buscarPorId(id));
-        model.addAttribute("modoHospedeHotel", false);
+    @GetMapping("/hospede/{idHospede}/hotel/{idHotel}")
+    public String reservasPorHospedeEHotel(@PathVariable Long idHospede,
+            @PathVariable Long idHotel,
+            Model model) {
+        Hospede hospede = hospedeService.buscarPorId(idHospede);
+        Hotel hotel = hotelService.buscarPorId(idHotel);
+
+        model.addAttribute("reservas", reservaService.listarPorHospedeEHotel(idHospede, idHotel));
+        model.addAttribute("hospede", hospede);
+        model.addAttribute("hotel", hotel);
+        model.addAttribute("modoHospedeHotel", true);
         return "reserva";
     }
 
@@ -75,23 +86,25 @@ public class ReservaController {
         return "reserva";
     }
 
-    @GetMapping("/hospede/{idHospede}/hotel/{idHotel}")
-    public String reservasPorHospedeEHotel(@PathVariable Long idHospede,
-                                           @PathVariable Long idHotel,
-                                           Model model) {
-        Hospede hospede = hospedeService.buscarPorId(idHospede);
-        Hotel hotel = hotelService.buscarPorId(idHotel); 
-
-        model.addAttribute("reservas", reservaService.listarPorHospedeEHotel(idHospede, idHotel));
-        model.addAttribute("hospede", hospede);
-        model.addAttribute("hotel", hotel);
-        model.addAttribute("modoHospedeHotel", true);
-        return "reserva";
+    @GetMapping("/editar/{id}")
+    public String editarReserva(@PathVariable Long id, Model model) {
+        model.addAttribute("reserva", reservaService.buscarPorId(id));
+        model.addAttribute("hospedes", hospedeService.listarTodos());
+        model.addAttribute("quartos", quartoService.listarTodos());
+        model.addAttribute("hoteis", hotelService.listarTodos());
+        return "form-reserva";
     }
 
     @PostMapping("/deletar/{id}")
     public String deletarReserva(@PathVariable Long id) {
         reservaService.excluir(id);
         return "redirect:/reserva";
+    }
+
+    @GetMapping("/{id:[0-9]+}")
+    public String verReserva(@PathVariable Long id, Model model) {
+        model.addAttribute("reserva", reservaService.buscarPorId(id));
+        model.addAttribute("modoHospedeHotel", false);
+        return "reserva";
     }
 }

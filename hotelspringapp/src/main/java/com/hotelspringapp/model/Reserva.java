@@ -3,6 +3,8 @@ package com.hotelspringapp.model;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 @Entity
 @Table(name = "reserva")
 public class Reserva {
@@ -24,9 +26,11 @@ public class Reserva {
     private Hotel hotel;
 
     @Column(name = "data_check_in", nullable = false)
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime dataCheckIn;
 
     @Column(name = "data_check_out", nullable = false)
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime dataCheckOut;
 
     @Column(nullable = false)

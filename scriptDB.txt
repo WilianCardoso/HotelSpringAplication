@@ -33,11 +33,13 @@ CREATE TABLE reserva (
     id_reserva INT AUTO_INCREMENT PRIMARY KEY,
     id_hospede INT NOT NULL,
     id_quarto INT NOT NULL,
+    id_hotel INT NOT NULL, 
     data_check_in DATETIME NOT NULL,
     data_check_out DATETIME NOT NULL,
     status ENUM('CONFIRMADA', 'CANCELADA', 'PENDENTE') DEFAULT 'PENDENTE',
     FOREIGN KEY (id_hospede) REFERENCES hospede(id_hospede),
-    FOREIGN KEY (id_quarto) REFERENCES quarto(id_quarto)
+    FOREIGN KEY (id_quarto) REFERENCES quarto(id_quarto),
+    FOREIGN KEY (id_hotel) REFERENCES hotel(id_hotel) 
 );
 
 -- Hóspedes

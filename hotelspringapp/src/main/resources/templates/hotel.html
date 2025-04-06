@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <title>Lista de Hotéis</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
 <body>
     <header>
         <h1 class="header-title">Vice City Hotéis</h1>
@@ -14,11 +15,14 @@
 
     <div class="container">
         <h1>Lista de Hotéis</h1>
-        
+
         <div class="button-center">
             <a th:href="@{/hotel/novo}" class="button">Novo Hotel</a>
         </div>
-        
+
+        <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
         <div class="table-responsive">
             <table>
                 <thead>
@@ -28,7 +32,6 @@
                         <th>Endereço</th>
                         <th>Cidade</th>
                         <th>Telefone</th>
-                        <th>Andares</th>
                         <th>Quartos</th>
                         <th>Ações</th>
                     </tr>
@@ -40,6 +43,7 @@
                         <td th:text="${hotel.endereco}"></td>
                         <td th:text="${hotel.cidade}"></td>
                         <td th:text="${hotel.telefone}"></td>
+                        <td th:text="${#lists.size(hotel.quartos)}"></td>
                         <td class="actions">
                             <a th:href="@{'/hotel/editar/' + ${hotel.idHotel}}" class="button small">Editar</a>
                             <form th:action="@{'/hotel/excluir/' + ${hotel.idHotel}}" method="post" class="delete-form">
@@ -50,16 +54,15 @@
                 </tbody>
             </table>
         </div>
-        <a th:href="@{/index}" class="menu-link">Voltar para Página Inicial</a>
+        <a th:href="@{/index}" class="button secondary">Voltar para Página Inicial</a>
     </div>
 
     <script th:inline="javascript">
-        // Confirmação de exclusão
         document.querySelectorAll('.delete-btn').forEach(btn => {
-            btn.addEventListener('click', function(e) {
+            btn.addEventListener('click', function (e) {
                 e.preventDefault();
                 const form = this.closest('form');
-                
+
                 Swal.fire({
                     title: 'Tem certeza?',
                     text: "Você não poderá reverter isso!",
@@ -77,10 +80,9 @@
             });
         });
 
-        // Alertas de sucesso/erro
         const sucesso = /*[[${sucesso}]]*/ null;
         const erro = /*[[${erro}]]*/ null;
-        
+
         if (sucesso) {
             Swal.fire({
                 icon: 'success',
@@ -89,7 +91,7 @@
                 timer: 1500
             });
         }
-        
+
         if (erro) {
             Swal.fire({
                 icon: 'error',
@@ -100,4 +102,5 @@
         }
     </script>
 </body>
+
 </html>

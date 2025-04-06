@@ -3,21 +3,25 @@ package com.hotelspringapp.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "quarto")
 public class Quarto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_quarto")
     private Long id;
 
+    @Column(name = "numero", nullable = false)
     private int numero;
+
+    @Column(name = "andar", nullable = false)
     private int andar;
 
     @ManyToOne
-    @JoinColumn(name = "id_hotel")
+    @JoinColumn(name = "id_hotel", nullable = false)
     private Hotel hotel;
 
     // Getters e Setters
-
     public Long getId() {
         return id;
     }

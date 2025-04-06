@@ -3,6 +3,7 @@ package com.hotelspringapp.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -29,29 +30,34 @@ public class HotelController {
         return "detalhes-hotel";
     }
 
-    // Formulário para novo hotel
     @GetMapping("/novo")
     public String novoHotel(Model model) {
         model.addAttribute("hotel", new Hotel());
         return "form-hotel";
     }
 
-    // Salvar ou atualizar hotel
     @PostMapping("/salvar")
-    public String salvarHotel(@ModelAttribute Hotel hotel) {
+    public String salvarHotel(@ModelAttribute Hotel hotel,
+            BindingResult result,
+            RedirectAttributes redirectAttributes) {
+        if (result.hasErrors()) {
+            return "form-hotel";
+        }
+
         hotelService.salvar(hotel);
+        redirectAttributes.addFlashAttribute("sucesso",
+                hotel.getIdHotel() != null ? "Hotel atualizado com sucesso!" : "Hotel cadastrado com sucesso!");
         return "redirect:/hotel";
     }
 
-    // Formulário para editar hotel
     @GetMapping("/editar/{id}")
     public String editarHotel(@PathVariable Long id, Model model) {
-        Hotel hotel = hotelService.buscarPorId(id);
-        if (hotel == null) {
-            return "erro";
+        try {
+            model.addAttribute("hotel", hotelService.buscarPorId(id));
+            return "form-hotel";
+        } catch (EntityNotFoundException e) {
+            return "redirect:/hotel";
         }
-        model.addAttribute("hotel", hotel);
-        return "form-hotel";
     }
 
     @PostMapping("/excluir/{id}")
@@ -64,7 +70,7 @@ public class HotelController {
         } catch (IllegalStateException e) {
             redirectAttributes.addFlashAttribute("erro", e.getMessage());
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("erro", "Erro ao excluir hotel!");
+            redirectAttributes.addFlashAttribute("erro", "Erro ao excluir hotel: " + e.getMessage());
         }
         return "redirect:/hotel";
     }

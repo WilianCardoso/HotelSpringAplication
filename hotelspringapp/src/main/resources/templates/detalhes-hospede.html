@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <title>Detalhes do Hóspede</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
     <header>
-        <h1 class="header-title" th:href="@{/index}" >Vice City Hotéis</h1>
+        <h1 class="header-title" th:href="@{/index}">Vice City Hotéis</h1>
     </header>
-    
+
     <div class="container">
         <h1>Detalhes do Hóspede</h1>
-        
+
         <div class="info-hospede">
             <p><strong>Nome:</strong> <span th:text="${hospede.nome}"></span></p>
             <p><strong>Email:</strong> <span th:text="${hospede.email}"></span></p>
             <p><strong>Telefone:</strong> <span th:text="${hospede.telefone}"></span></p>
-            <p><strong>CPF:</strong> <span th:text="${hospede.cpf}"></span></p>    
+            <p><strong>CPF:</strong> <span th:text="${hospede.cpf}"></span></p>
         </div>
-        
+
         <h2>Reservas</h2>
         <table>
             <thead>
@@ -44,4 +46,5 @@
         <a th:href="@{/hospede}" class="menu-link">Voltar para a lista de hóspedes</a>
     </div>
 </body>
+
 </html>
