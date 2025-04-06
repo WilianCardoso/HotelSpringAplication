@@ -10,28 +10,23 @@ public class Hotel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_hotel")
     private Long idHotel;
-    
+
     @Column(nullable = false)
     private String nome;
-    
+
     @Column(nullable = false)
     private String endereco;
-    
+
     @Column(nullable = false)
     private String cidade;
-    
+
     @Column(length = 15)
     private String telefone;
-    
-    @Column(nullable = false)
-    private int andar;
 
-    @Column(nullable = false)
-    private int quarto;
-    
+    @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL)
+    private List<Quarto> quartos;
 
-
-    @OneToMany(mappedBy = "hotel")
+    @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL)
     private List<Reserva> reservas;
 
     // Getters e Setters
@@ -75,6 +70,14 @@ public class Hotel {
         this.telefone = telefone;
     }
 
+    public List<Quarto> getQuartos() {
+        return quartos;
+    }
+
+    public void setQuartos(List<Quarto> quartos) {
+        this.quartos = quartos;
+    }
+
     public List<Reserva> getReservas() {
         return reservas;
     }
@@ -82,21 +85,4 @@ public class Hotel {
     public void setReservas(List<Reserva> reservas) {
         this.reservas = reservas;
     }
-
-    public int getAndar() {
-        return andar;
-    }
-
-    public void setAndar(int andar) {
-        this.andar = andar;
-    }
-
-    public int getQuarto() {
-        return quarto;
-    }
-
-    public void setQuarto(int quarto) {
-        this.quarto = quarto;
-    }
 }
-

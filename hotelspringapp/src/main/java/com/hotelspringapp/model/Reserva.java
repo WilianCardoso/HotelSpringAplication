@@ -2,7 +2,7 @@ package com.hotelspringapp.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-// comentario
+
 @Entity
 @Table(name = "reserva")
 public class Reserva {
@@ -16,14 +16,12 @@ public class Reserva {
     private Hospede hospede;
 
     @ManyToOne
+    @JoinColumn(name = "id_quarto", nullable = false)
+    private Quarto quarto;
+
+    @ManyToOne
     @JoinColumn(name = "id_hotel", nullable = false)
     private Hotel hotel;
-
-    @Column(nullable = false)
-    private int andar;
-    
-    @Column(nullable = false)
-    private int quarto;
 
     @Column(name = "data_check_in", nullable = false)
     private LocalDateTime dataCheckIn;
@@ -56,28 +54,20 @@ public class Reserva {
         this.hospede = hospede;
     }
 
+    public Quarto getQuarto() {
+        return quarto;
+    }
+
+    public void setQuarto(Quarto quarto) {
+        this.quarto = quarto;
+    }
+
     public Hotel getHotel() {
         return hotel;
     }
 
     public void setHotel(Hotel hotel) {
         this.hotel = hotel;
-    }
-
-    public int getAndar() {
-        return andar;
-    }
-
-    public void setAndar(int andar) {
-        this.andar = andar;
-    }
-
-    public int getQuarto() {
-        return quarto;
-    }
-
-    public void setQuarto(int quarto) {
-        this.quarto = quarto;
     }
 
     public LocalDateTime getDataCheckIn() {
@@ -103,9 +93,8 @@ public class Reserva {
     public void setStatus(StatusReserva status) {
         this.status = status;
     }
-    
+
     public void setStatus(String status) {
         this.status = StatusReserva.valueOf(status.toUpperCase());
     }
-    
 }

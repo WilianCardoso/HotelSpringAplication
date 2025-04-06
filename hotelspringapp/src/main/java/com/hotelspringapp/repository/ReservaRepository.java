@@ -20,14 +20,12 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
        @Query("SELECT COUNT(r) FROM Reserva r WHERE " +
                      "r.hotel.idHotel = :idHotel AND " +
-                     "r.andar = :andar AND " +
                      "r.quarto = :quarto AND " +
                      "r.status IN ('CONFIRMADA') AND " +
                      "((r.dataCheckIn BETWEEN :checkIn AND :checkOut) OR " +
                      "(r.dataCheckOut BETWEEN :checkIn AND :checkOut) OR " +
                      "(r.dataCheckIn <= :checkIn AND r.dataCheckOut >= :checkOut))")
        int countReservasParaQuarto(@Param("idHotel") Long idHotel,
-                     @Param("andar") int andar,
                      @Param("quarto") int quarto,
                      @Param("checkIn") LocalDateTime checkIn,
                      @Param("checkOut") LocalDateTime checkOut);

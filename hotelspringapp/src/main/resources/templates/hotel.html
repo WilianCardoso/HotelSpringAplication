@@ -40,8 +40,6 @@
                         <td th:text="${hotel.endereco}"></td>
                         <td th:text="${hotel.cidade}"></td>
                         <td th:text="${hotel.telefone}"></td>
-                        <td th:text="${hotel.andar}"></td>
-                        <td th:text="${hotel.quarto}"></td>
                         <td class="actions">
                             <a th:href="@{'/hotel/editar/' + ${hotel.idHotel}}" class="button small">Editar</a>
                             <form th:action="@{'/hotel/excluir/' + ${hotel.idHotel}}" method="post" class="delete-form">

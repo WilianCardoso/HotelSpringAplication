@@ -2,24 +2,22 @@ package com.hotelspringapp.controller;
 
 import com.hotelspringapp.model.*;
 import com.hotelspringapp.service.*;
-
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-//comentario
+import java.time.LocalDateTime;
+
 @Controller
 @RequestMapping("/reserva")
 public class ReservaController {
-    @Autowired
-    private ReservaService reservaService;
 
-    @Autowired
-    private HospedeService hospedeService;
-
-    @Autowired
-    private HotelService hotelService;
+    @Autowired private ReservaService reservaService;
+    @Autowired private HospedeService hospedeService;
+    @Autowired private QuartoService quartoService;
+    @Autowired private HotelService hotelService; 
 
     @GetMapping
     public String listarReservas(Model model) {
@@ -31,44 +29,34 @@ public class ReservaController {
 
     @GetMapping("/nova")
     public String novaReserva(Model model) {
-        model.addAttribute("reserva", new Reserva());
         model.addAttribute("hospedes", hospedeService.listarTodos());
-        model.addAttribute("hoteis", hotelService.listarTodos());
+        model.addAttribute("quartos", quartoService.listarTodos());
+        model.addAttribute("hoteis", hotelService.listarTodos()); 
         return "form-reserva";
     }
 
     @PostMapping
-    public String salvarReserva(Reserva reserva, Model model) {
-        try {
-            // Buscar e definir o hotel pelo ID
-            if (reserva.getHotel() != null && reserva.getHotel().getIdHotel() != null) {
-                reserva.setHotel(hotelService.buscarPorId(reserva.getHotel().getIdHotel()));
-            } else {
-                throw new IllegalArgumentException("Hotel não selecionado.");
-            }
+    public String salvarReserva(@RequestParam Long idHospede,
+                                 @RequestParam Long idQuarto,
+                                 @RequestParam Long idHotel, 
+                                 @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckIn,
+                                 @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime dataCheckOut,
+                                 @RequestParam String status) {
 
-            // Buscar e definir o hóspede pelo ID
-            if (reserva.getHospede() != null && reserva.getHospede().getIdHospede() != null) {
-                reserva.setHospede(hospedeService.buscarPorId(reserva.getHospede().getIdHospede()));
-            } else {
-                throw new IllegalArgumentException("Hóspede não selecionado.");
-            }
+        Hospede hospede = hospedeService.buscarPorId(idHospede);
+        Quarto quarto = quartoService.buscarPorId(idQuarto);
+        Hotel hotel = hotelService.buscarPorId(idHotel); 
 
-            // Salvar reserva
-            reservaService.salvar(reserva);
-            return "redirect:/reserva";
+        Reserva reserva = new Reserva();
+        reserva.setHospede(hospede);
+        reserva.setQuarto(quarto);
+        reserva.setHotel(hotel); 
+        reserva.setDataCheckIn(dataCheckIn);
+        reserva.setDataCheckOut(dataCheckOut);
+        reserva.setStatus(status);
 
-        } catch (IllegalArgumentException e) {
-            model.addAttribute("erro", "Erro: " + e.getMessage());
-        } catch (Exception e) {
-            model.addAttribute("erro", "Erro ao criar reserva: " + e.getMessage());
-        }
-        // Recarregar listas no formulário
-        model.addAttribute("hospedes", hospedeService.listarTodos());
-        model.addAttribute("hoteis", hotelService.listarTodos());
-
-        return "form-reserva";
-
+        reservaService.salvar(reserva);
+        return "redirect:/reserva";
     }
 
     @GetMapping("/{id}")
@@ -89,10 +77,11 @@ public class ReservaController {
 
     @GetMapping("/hospede/{idHospede}/hotel/{idHotel}")
     public String reservasPorHospedeEHotel(@PathVariable Long idHospede,
-            @PathVariable Long idHotel,
-            Model model) {
+                                           @PathVariable Long idHotel,
+                                           Model model) {
         Hospede hospede = hospedeService.buscarPorId(idHospede);
-        Hotel hotel = hotelService.buscarPorId(idHotel);
+        Hotel hotel = hotelService.buscarPorId(idHotel); 
+
         model.addAttribute("reservas", reservaService.listarPorHospedeEHotel(idHospede, idHotel));
         model.addAttribute("hospede", hospede);
         model.addAttribute("hotel", hotel);
@@ -100,22 +89,9 @@ public class ReservaController {
         return "reserva";
     }
 
-    @GetMapping("/excluir/{id}")
-    public String excluirReserva(@PathVariable Long id) {
+    @PostMapping("/deletar/{id}")
+    public String deletarReserva(@PathVariable Long id) {
         reservaService.excluir(id);
         return "redirect:/reserva";
-    }
-
-    @GetMapping("/editar/{id}")
-    public String editarReserva(@PathVariable Long id, Model model) {
-        Reserva reserva = reservaService.buscarPorId(id);
-        if (reserva == null) {
-            return "redirect:/reserva";
-        }
-
-        model.addAttribute("reserva", reserva);
-        model.addAttribute("hospedes", hospedeService.listarTodos());
-        model.addAttribute("hoteis", hotelService.listarTodos());
-        return "form-reserva";
     }
 }
